@@ -250,9 +250,7 @@ const About = () => {
                     </div>
 
                     <div>
-                      <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground font-semibold">
-                        Open Source
-                      </p>
+                       
                       <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
                         Behind the Code.
                       </h2>
