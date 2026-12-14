@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'framer-motion';
+import NuclearSchematic from '@/components/NuclearSchematic';
 
 /** Blueprint portrait with layered 3D depth that tilts toward the cursor. */
 const HeroPortrait3D = () => {
@@ -32,7 +33,7 @@ const HeroPortrait3D = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.4, duration: 0.9 }}
       role="img"
-      aria-label="Portrait of Leul Ayfokru, a full-stack developer, drawn in a technical blueprint style"
+      aria-label="Black-and-white blueprint portrait of Leul Ayfokru, software developer and nuclear engineering student"
       className="relative mx-auto w-full max-w-[min(300px,22vh)] md:max-w-[min(460px,36vh)] [perspective:1200px]"
     >
       <motion.div style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }} className="relative">
@@ -41,6 +42,7 @@ const HeroPortrait3D = () => {
           style={{ x: gridX, y: gridY, transform: 'translateZ(-80px)' }}
           className="absolute inset-[8%_4%_4%_4%] border border-border rounded-sm bg-[linear-gradient(hsl(var(--border)/0.35)_1px,transparent_1px),linear-gradient(90deg,hsl(var(--border)/0.35)_1px,transparent_1px)] bg-[size:28px_28px]"
         />
+        <NuclearSchematic />
         {/* Glow */}
         <div
           aria-hidden="true"
@@ -50,14 +52,15 @@ const HeroPortrait3D = () => {
         {/* Portrait */}
         <img
           src="/leul-portrait.png"
+          fetchPriority="high"
           alt=""
           aria-hidden="true"
           style={{ transform: 'translateZ(40px)', filter: 'grayscale(1) contrast(1.1)' }}
           className="relative w-full h-auto drop-shadow-[0_30px_40px_hsl(var(--primary)/0.45)]"
         />
         {/* Front accent */}
-        <div aria-hidden="true" style={{ transform: 'translateZ(90px)' }} className="absolute -left-2 bottom-[12%] bp-mono text-[10px] tracking-widest text-primary border border-primary/60 bg-background/70 backdrop-blur px-3 py-1.5">
-          FIG. 01 — 3D ELEVATION
+        <div aria-hidden="true" style={{ transform: 'translateZ(90px)' }} className="absolute -left-2 bottom-[12%] bp-mono text-[10px] tracking-widest text-nuclear border border-nuclear/60 bg-background/90 backdrop-blur px-3 py-1.5">
+          FIG. 01 — CODE × ATOM
         </div>
       </motion.div>
     </motion.div>

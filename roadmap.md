@@ -8,3 +8,7 @@
 - [x] Fix project edit dialog closing on image upload
 - [x] Hero portrait black & white
 - [x] More top padding in hero
+- [x] Add GitHub language card to Skills with a graceful unavailable state.
+- [x] Preserve blueprint styling and add nuclear-engineering identity and schematic accents.
+- [x] Check desktop/mobile presentation and save changes.
+- [x] Apply the selected bold atomic aesthetic: larger cloud and stronger hazard-yellow accents.

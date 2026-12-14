@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { usePageView } from '@/hooks/usePageView';
 import { SITE_OWNER_ID } from '@/config/owner';
@@ -10,6 +10,13 @@ const Skills = () => {
   usePageView('Skills & Technologies');
   const [skills, setSkills] = useState<Skill[]>([]);
   const [loading, setLoading] = useState(true);
+  const [languagesUnavailable, setLanguagesUnavailable] = useState(false);
+  const languagesImage = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const image = languagesImage.current;
+    if (image?.complete && image.naturalWidth === 0) setLanguagesUnavailable(true);
+  }, []);
 
   useEffect(() => {
     supabase.from('skills').select('id, name, category').eq('user_id', SITE_OWNER_ID)
@@ -31,6 +38,22 @@ const Skills = () => {
           <h1 className="text-4xl md:text-5xl font-light text-foreground">Skills & Technologies</h1>
           <p className="mt-3 text-[12px] text-muted-foreground">{skills.length} tools across {Object.keys(groups).length} areas</p>
         </header>
+
+        <section aria-labelledby="github-languages-heading" className="mb-10 grid gap-6 border border-border bg-card p-5 sm:p-6 md:grid-cols-[1fr_300px] md:items-center">
+          <div>
+            <p className="bp-mono text-[12px] text-muted-foreground mb-2">SOURCE NOTES — GITHUB</p>
+            <h2 id="github-languages-heading" className="text-lg font-medium text-foreground">The languages behind my code</h2>
+            <p className="mt-2 max-w-sm text-[12px] leading-relaxed text-muted-foreground">A snapshot of the languages in my public repositories. It reflects my code on GitHub, not a proficiency score.</p>
+            <a href="https://github.com/akl-leul" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-[12px] text-foreground underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">Explore my GitHub ↗</a>
+          </div>
+          <div className="min-h-[165px] w-full max-w-[300px] mx-auto flex items-center justify-center">
+            {languagesUnavailable ? (
+              <p role="status" className="text-[12px] text-muted-foreground">Language stats are temporarily unavailable. Explore my repositories on GitHub instead.</p>
+            ) : (
+              <img ref={languagesImage} src="https://github-readme-stats.vercel.app/api/top-langs/?username=akl-leul&layout=compact" alt="Most used languages in akl-leul’s public GitHub repositories" width={300} height={165} className="w-full h-auto grayscale" loading="lazy" onError={() => setLanguagesUnavailable(true)} />
+            )}
+          </div>
+        </section>
 
         {loading ? (
           <p className="text-[12px] text-muted-foreground">Loading skills…</p>

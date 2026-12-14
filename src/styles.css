@@ -13,6 +13,7 @@
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
   --color-background: hsl(var(--background));
+  --color-nuclear: var(--nuclear);
   --color-foreground: hsl(var(--foreground));
   --color-card: hsl(var(--card));
   --color-card-foreground: hsl(var(--card-foreground));
@@ -72,6 +73,7 @@ All colors MUST be HSL.
 
 @layer base {
     :root {
+        --nuclear: oklch(0.82 0.15 85);
         /* Modern light theme */
         --background: 0 0% 99%;
         --foreground: 222 47% 11%;

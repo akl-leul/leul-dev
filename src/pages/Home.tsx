@@ -125,6 +125,8 @@ const Home = () => {
       >
         <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_72%_45%,hsl(var(--primary)/0.22),transparent_55%)]" />
 
+        <div aria-hidden="true" className="absolute bottom-0 inset-x-0 h-1.5 bg-[repeating-linear-gradient(135deg,var(--nuclear)_0px,var(--nuclear)_12px,transparent_12px,transparent_24px)]" />
+
         {/* Vertical side rail */}
         <div aria-hidden="true" className="hidden md:flex absolute left-6 lg:left-10 top-24 bottom-8 flex-col items-center gap-4 z-10">
           <span className="bp-mono text-[10px] tracking-[0.3em] text-muted-foreground [writing-mode:vertical-rl] rotate-180">FULL-STACK DEVELOPER</span>
@@ -138,7 +140,7 @@ const Home = () => {
               initial={reduceMotion ? false : { opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.2, duration: 0.7 }}
-              className="flex flex-col gap-5 md:gap-7 min-w-0"
+              className="flex flex-col gap-4 md:gap-6 min-w-0"
             >
               <dl className="flex gap-8 md:gap-10" aria-label="Quick stats">
                 {[{ value: counts.projects, label: 'Projects built' }, { value: counts.posts, label: 'Articles written' }].map(({ value, label }) => (
@@ -150,12 +152,13 @@ const Home = () => {
               </dl>
 
               <div>
+                <p className="bp-mono mb-3 flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-wider text-nuclear"><span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-nuclear" />Nuclear engineering student / Software developer</p>
                 <h1 id="hero-heading" className="text-[clamp(3rem,min(13vw,17vh),10rem)] font-light leading-[0.85] tracking-tight text-foreground">
-                  Hello<span aria-hidden="true" className="text-destructive">.</span>
+                  Hello<span aria-hidden="true" className="text-nuclear">.</span>
                 </h1>
                 <p className="mt-4 md:mt-6 text-base md:text-lg text-muted-foreground flex items-center gap-3">
                   <span aria-hidden="true" className="h-px w-8 bg-primary shrink-0" />
-                  I'm {homeContent?.name || 'Leul Ayfokru'} — I turn your idea into a product people use.
+                  I'm {homeContent?.name || 'Leul Ayfokru'} — studying the atom, building your next digital product.
                 </p>
                 <ul aria-label="Services" className="mt-4 md:mt-5 pl-11 grid gap-2 max-w-md">
                   {[
