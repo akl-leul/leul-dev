@@ -12,3 +12,6 @@
 - [x] Preserve blueprint styling and add nuclear-engineering identity and schematic accents.
 - [x] Check desktop/mobile presentation and save changes.
 - [x] Apply the selected bold atomic aesthetic: larger cloud and stronger hazard-yellow accents.
+- [ ] Extend the nuclear-blueprint system across every public page, leaving admin unchanged.
+- [ ] Give About, Achievements, Blog and Skills distinct mushroom-cloud compositions.
+- [ ] Verify the redesigned pages on desktop and mobile, then save the changes.

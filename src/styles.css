@@ -507,5 +507,35 @@ All colors MUST be HSL.
     .bp-draw { stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: bpDraw 2.8s ease-out forwards; }
     @keyframes bpDraw { to { stroke-dashoffset: 0; } }
     @media (prefers-reduced-motion: reduce) { .bp-draw { animation: none; stroke-dashoffset: 0; } }
+
+    /* Shared public-page scientific mastheads. Every variant stays static. */
+    .nuclear-page-hero {
+        background:
+            radial-gradient(circle at 82% 42%, color-mix(in oklab, var(--nuclear) 8%, transparent), transparent 34%),
+            linear-gradient(110deg, hsl(var(--background)) 20%, hsl(var(--card) / .62) 100%);
+    }
+    .nuclear-page-hero::before {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(90deg, transparent 49.9%, hsl(var(--border) / .35) 50%, transparent 50.1%);
+        opacity: .45;
+    }
+    .nuclear-page-hero--blog .nuclear-cloud { transform: rotate(-1.5deg); }
+    .nuclear-page-hero--achievements .nuclear-cloud { transform: rotate(1.5deg) scale(1.03); }
+    .nuclear-page-hero--skills .nuclear-cloud { transform: perspective(900px) rotateY(-5deg); }
+    .nuclear-page-hero--contact .nuclear-cloud { transform: rotate(-1deg); }
+    .nuclear-hazard {
+        background: repeating-linear-gradient(135deg, var(--nuclear) 0 7px, transparent 7px 13px);
+    }
+    .nuclear-detail-cloud { position: absolute; pointer-events: none; right: -9rem; top: 5rem; width: min(42rem, 80vw); opacity: .055; z-index: 0; }
+    .blueprint input, .blueprint textarea { border-radius: 0; background-color: hsl(var(--background) / .72); }
+    .blueprint input:focus-visible, .blueprint textarea:focus-visible { --ring: 48 95% 58%; }
+    @media (max-width: 767px) {
+        .nuclear-page-hero::before { display: none; }
+        .nuclear-page-hero--blog .nuclear-cloud,
+        .nuclear-page-hero--achievements .nuclear-cloud,
+        .nuclear-page-hero--skills .nuclear-cloud,
+        .nuclear-page-hero--contact .nuclear-cloud { transform: none; }
+        .nuclear-detail-cloud { right: -14rem; top: 8rem; }
+    }
 }
 .blueprint .rounded-xl, .blueprint .rounded-lg { border-radius: var(--radius); }
