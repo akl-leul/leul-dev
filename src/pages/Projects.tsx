@@ -9,6 +9,7 @@ import { ExternalLink, Github, Search, Star, Eye } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import { SITE_OWNER_ID } from "@/config/owner";
 import { Card, CardContent } from "@/components/ui/card";
+import NuclearPageHero from "@/components/NuclearPageHero";
 import {
   Pagination,
   PaginationContent,
@@ -95,9 +96,15 @@ const Projects = () => {
 
   if (loading) {
     return (
-      <main className="min-h-screen py-16 bg-background">
+      <main className="min-h-screen pb-20">
+        <NuclearPageHero
+          variant="projects"
+          spec="SPEC.04 — DEPLOYED SYSTEMS"
+          title="My Projects"
+          description="Websites, applications and bots engineered from first sketch to working product. Open a build to inspect the details."
+        />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-          <div className="max-w-6xl mx-auto animate-pulse">
+          <div className="max-w-6xl mx-auto animate-pulse" aria-label="Loading projects">
             <div className="h-10 bg-muted rounded w-1/3 mb-10 mx-auto" />
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[1, 2, 3, 4, 5, 6].map((i) => (
@@ -111,21 +118,17 @@ const Projects = () => {
   }
 
   return (
-    <main className="min-h-screen py-16 bg-background">
+    <main className="min-h-screen pb-20">
+      <NuclearPageHero
+        variant="projects"
+        spec="SPEC.04 — DEPLOYED SYSTEMS"
+        title="My Projects"
+        description="Websites, applications and bots engineered from first sketch to working product. Open a build to inspect the details."
+      />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-foreground mb-4 mt-8">
-            My Projects
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            A collection of projects I've worked on, showcasing various
-            technologies and skills
-          </p>
-        </div>
 
         {/* Search and filter */}
-        <div className="mb-8 flex flex-col md:flex-row md:items-center md:gap-4 space-y-4 md:space-y-0">
+        <div className="mb-8 flex flex-col border-y border-border py-4 md:flex-row md:items-center md:gap-4 space-y-4 md:space-y-0">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
             <Input
@@ -185,7 +188,7 @@ const Projects = () => {
                       <Card3DTitle>
                         <Link to={`/projects/${project.id}`} className="hover:underline underline-offset-4">{project.title}</Link>
                         {project.featured && (
-                          <Star className="inline ml-2 h-4 w-4 text-yellow-500 fill-current" />
+                          <Star className="inline ml-2 h-4 w-4 text-nuclear fill-current" />
                         )}
                       </Card3DTitle>
                       <Badge

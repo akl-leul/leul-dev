@@ -13,6 +13,7 @@ import DOMPurify from "dompurify";
 import { ImageLightbox } from "@/components/ui/image-lightbox";
 import { ShareDropdown } from "@/components/ui/share-dropdown";
 import { motion } from "framer-motion";
+import { NuclearCloud } from "@/components/NuclearPageHero";
 
 interface Project {
   id: string;
@@ -119,8 +120,9 @@ const ProjectDetail = () => {
   }
 
   return (
-    <main className="min-h-screen py-16 bg-background">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+    <main className="relative isolate min-h-screen overflow-hidden py-16">
+      <NuclearCloud variant="projects" className="nuclear-detail-cloud" />
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
         {/* Back Button */}
         <motion.div 
           className="mb-6 mt-16"
@@ -143,7 +145,7 @@ const ProjectDetail = () => {
           transition={{ duration: 0.5 }}
         >
           {allImages.length > 0 && (
-            <Card3D className="mb-8 overflow-hidden">
+            <Card3D className="bp-card mb-8 overflow-hidden">
               <div className="relative group">
                 <motion.img
                   src={allImages[currentImageIndex]}
@@ -246,14 +248,14 @@ const ProjectDetail = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1, duration: 0.5 }}
         >
-          <Card3D className="mb-8">
+          <Card3D className="bp-card mb-8">
             <Card3DHeader>
               <div className="flex items-start justify-between flex-wrap gap-4">
                 <div className="flex-1">
                   <Card3DTitle className="text-3xl md:text-4xl mb-3">
                     {project.title}
                     {project.featured && (
-                      <Star className="inline ml-3 h-7 w-7 text-yellow-500 fill-current" />
+                      <Star className="inline ml-3 h-7 w-7 text-nuclear fill-current" />
                     )}
                   </Card3DTitle>
                   <Badge
@@ -312,7 +314,7 @@ const ProjectDetail = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.5 }}
         >
-          <Card3D className="mb-8">
+          <Card3D className="bp-card mb-8">
             <Card3DHeader>
               <Card3DTitle>Technologies Used</Card3DTitle>
             </Card3DHeader>
@@ -342,7 +344,7 @@ const ProjectDetail = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.5 }}
           >
-            <Card3D className="mb-8">
+            <Card3D className="bp-card mb-8">
               <Card3DHeader>
                 <Card3DTitle>About This Project</Card3DTitle>
               </Card3DHeader>

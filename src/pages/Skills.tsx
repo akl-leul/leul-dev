@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { usePageView } from '@/hooks/usePageView';
 import { SITE_OWNER_ID } from '@/config/owner';
 import { getSkillIcon } from '@/lib/skill-icons';
+import NuclearPageHero from '@/components/NuclearPageHero';
 
 interface Skill { id: string; name: string; category: string; }
 
@@ -31,15 +32,17 @@ const Skills = () => {
   }, {} as Record<string, Skill[]>);
 
   return (
-    <main className="min-h-screen pt-32 pb-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-5xl mx-auto">
-        <header className="mb-12 border-b border-border pb-8">
-          <p className="bp-mono text-[12px] text-muted-foreground mb-3">SPEC.03 — TOOLKIT</p>
-          <h1 className="text-4xl md:text-5xl font-light text-foreground">Skills & Technologies</h1>
-          <p className="mt-3 text-[12px] text-muted-foreground">{skills.length} tools across {Object.keys(groups).length} areas</p>
-        </header>
+    <main className="min-h-screen pb-20">
+      <NuclearPageHero
+        variant="skills"
+        spec={`SPEC.03 — TOOLKIT / ${skills.length} TOOLS`}
+        title="Skills & Technologies"
+        description={`${skills.length} tools across ${Object.keys(groups).length} areas, arranged as a clear technical inventory rather than a proficiency score.`}
+      />
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <section aria-labelledby="github-languages-heading" className="mb-10 grid gap-6 border border-border bg-card p-5 sm:p-6 md:grid-cols-[1fr_300px] md:items-center">
+        <section aria-labelledby="github-languages-heading" className="bp-corners relative mb-10 grid gap-6 border border-border bg-card/70 p-5 sm:p-6 md:grid-cols-[1fr_300px] md:items-center">
+          <span className="nuclear-hazard absolute left-0 top-0 h-1 w-24" aria-hidden="true" />
           <div>
             <p className="bp-mono text-[12px] text-muted-foreground mb-2">SOURCE NOTES — GITHUB</p>
             <h2 id="github-languages-heading" className="text-lg font-medium text-foreground">The languages behind my code</h2>
@@ -62,13 +65,13 @@ const Skills = () => {
             {Object.entries(groups).map(([category, list], i) => (
               <section key={category} className="grid md:grid-cols-[220px_1fr] gap-4 py-6" aria-labelledby={`cat-${i}`}>
                 <div className="flex md:flex-col gap-2 items-baseline">
-                  <span className="bp-mono text-[12px] text-muted-foreground">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="bp-mono text-[12px] text-nuclear">{String(i + 1).padStart(2, '0')}</span>
                   <h2 id={`cat-${i}`} className="text-[12px] font-semibold uppercase tracking-wider text-foreground">{category}</h2>
                   <span className="text-[12px] text-muted-foreground">{list.length}</span>
                 </div>
                 <ul className="flex flex-wrap content-start items-start gap-2">
                   {list.map((s) => { const Icon = getSkillIcon(s.name); return (
-                    <li key={s.id} className="inline-flex items-center gap-2 text-[12px] text-foreground border border-border px-3 py-1.5"><Icon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />{s.name}</li>
+                    <li key={s.id} className="inline-flex items-center gap-2 border border-border bg-background/45 px-3 py-1.5 text-[12px] text-foreground"><Icon aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-nuclear" />{s.name}</li>
                   ); })}
                 </ul>
               </section>

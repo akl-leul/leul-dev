@@ -5,10 +5,9 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useNavigate } from '@/lib/router-compat';
 import { useToast } from '@/hooks/use-toast';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ShieldCheck, Mail, Lock, Loader2, ArrowRight, AlertTriangle } from 'lucide-react';
-import { useTheme } from '@/contexts/ThemeProvider';
-import { ThemeToggle } from '@/components/ui/theme-toggle';
+import { NuclearCloud } from '@/components/NuclearPageHero';
 
 const Auth = () => {
   const [email, setEmail] = useState('');
@@ -18,12 +17,10 @@ const Auth = () => {
   const { signIn, user } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
-  const { theme } = useTheme();
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (user) {
-      navigate('/');
-    }
+    if (user) navigate('/');
   }, [user, navigate]);
 
   const handleSignIn = async (e: React.FormEvent) => {
@@ -33,61 +30,48 @@ const Auth = () => {
     if (error) {
       setAccessDenied(true);
       toast({
-        title: "Access Denied",
+        title: 'Access Denied',
         description: error.message,
-        variant: "destructive"
+        variant: 'destructive',
       });
     } else {
       toast({
-        title: "Authenticated",
-        description: "Welcome back to your command center.",
+        title: 'Authenticated',
+        description: 'Welcome back to your command center.',
       });
     }
     setLoading(false);
   };
 
   return (
-    <div className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-[#030712] dark:via-[#0a0f1c] dark:to-[#111827] selection:bg-indigo-500/30">
-      {/* Background Orbs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-indigo-400/10 dark:bg-indigo-500/20 blur-[120px] animate-pulse" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-blue-400/10 dark:bg-blue-500/20 blur-[120px] animate-pulse" style={{ animationDelay: '2s' }} />
-        <div className="absolute top-[20%] right-[10%] w-[30%] h-[30%] rounded-full bg-purple-400/10 dark:bg-purple-500/20 blur-[120px] animate-pulse" style={{ animationDelay: '1s' }} />
-      </div>
+    <main className="relative isolate flex min-h-[85vh] w-full items-center justify-center overflow-hidden px-4 py-28">
+      <NuclearCloud variant="auth" className="absolute left-1/2 top-1/2 -z-10 w-[min(760px,130vw)] -translate-x-1/2 -translate-y-1/2 opacity-20" />
+      <div className="nuclear-hazard absolute left-0 top-20 h-1 w-28" aria-hidden="true" />
 
-      {/* Theme Toggle */}
-      <div className="absolute top-4 right-4 z-20">
-        <ThemeToggle />
-      </div>
-
-      {/* Fullscreen Access Denied Overlay */}
       <AnimatePresence>
         {accessDenied && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 dark:bg-black/95 backdrop-blur-xl"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-background/95 p-4 backdrop-blur-xl"
+            role="alert"
           >
             <motion.div
-              initial={{ scale: 0.9 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0.9 }}
-              className="text-center space-y-6"
+              initial={reduceMotion ? false : { scale: 0.96, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.96, opacity: 0 }}
+              className="w-full max-w-md border-y border-border py-10 text-center"
             >
-              <div className="flex justify-center">
-                <div className="flex h-24 w-24 items-center justify-center rounded-full bg-red-600 shadow-lg shadow-red-500/50">
-                  <AlertTriangle className="h-14 w-14 text-white" />
-                </div>
+              <div className="mx-auto flex h-20 w-20 items-center justify-center border border-nuclear bg-nuclear/10">
+                <AlertTriangle className="h-10 w-10 text-nuclear" aria-hidden="true" />
               </div>
-              <h1 className="text-4xl font-bold text-white dark:text-gray-100">Access Denied</h1>
-              <p className="text-slate-300 dark:text-gray-300 text-lg max-w-md mx-auto">
+              <p className="mt-6 bp-mono text-[10px] text-nuclear">Authentication interrupted</p>
+              <h1 className="mt-3 text-4xl font-light text-foreground">Access Denied</h1>
+              <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
                 Unauthorized attempt detected. Please verify your credentials or contact system administrator.
               </p>
-              <Button
-                onClick={() => setAccessDenied(false)}
-                className="mt-4 px-6 py-3 bg-gradient-to-r from-red-600 to-pink-600 hover:from-red-500 hover:to-pink-500 text-white font-semibold rounded-xl shadow-lg shadow-red-500/30 transition-all"
-              >
+              <Button onClick={() => setAccessDenied(false)} className="mt-7 rounded-none px-8">
                 Try Again
               </Button>
             </motion.div>
@@ -95,102 +79,82 @@ const Auth = () => {
         )}
       </AnimatePresence>
 
-      {/* Login Card */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.95, y: 20 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 w-full max-w-md px-4"
+        initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: reduceMotion ? 0 : 0.4 }}
+        className="relative z-10 w-full max-w-md"
       >
-        <Card className="border border-gray-200/20 dark:border-white/10 bg-white/80 dark:bg-white/[0.05] backdrop-blur-2xl shadow-2xl shadow-gray-900/10 dark:shadow-black/50 rounded-2xl overflow-hidden">
-          <CardHeader className="space-y-1 text-center pt-10 pb-6">
-            <motion.div
-              initial={{ rotate: -90, opacity: 0 }}
-              animate={{ rotate: 0, opacity: 1 }}
-              transition={{ type: 'spring', stiffness: 200, damping: 20, delay: 0.3 }}
-              className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-indigo-500 to-blue-600 dark:from-indigo-600 dark:to-blue-700 shadow-lg shadow-indigo-500/30 dark:shadow-indigo-500/40 ring-4 ring-indigo-500/20 dark:ring-indigo-500/30"
-            >
-              <ShieldCheck className="h-10 w-10 text-white" />
-            </motion.div>
-            <CardTitle className="text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white drop-shadow-lg">
-              Admin Portal
-            </CardTitle>
-            <CardDescription className="text-gray-600 dark:text-slate-400 text-base mt-2">
+        <Card className="bp-card overflow-hidden">
+          <CardHeader className="px-7 pb-6 pt-8 text-center sm:px-9">
+            <div className="mb-6 flex items-center justify-between bp-mono text-[9px] text-muted-foreground">
+              <span>Restricted console</span>
+              <span className="text-nuclear">AUTH / 01</span>
+            </div>
+            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center border border-nuclear bg-nuclear/10">
+              <ShieldCheck className="h-8 w-8 text-nuclear" aria-hidden="true" />
+            </div>
+            <CardTitle className="text-3xl font-light text-foreground">Admin Portal</CardTitle>
+            <CardDescription className="mt-2 text-sm text-muted-foreground">
               Secure entry for Leul's Command Center
             </CardDescription>
           </CardHeader>
 
-          <CardContent className="px-8 pb-10">
-            <form onSubmit={handleSignIn} className="space-y-6">
-              <div className="space-y-5">
-                <div className="relative group">
-                  <div className="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-gray-500 dark:text-slate-500 group-focus-within:text-indigo-400 transition-colors">
-                    <Mail className="h-5 w-5" />
-                  </div>
+          <CardContent className="px-7 pb-8 sm:px-9">
+            <form onSubmit={handleSignIn} className="space-y-5">
+              <div className="space-y-2">
+                <label htmlFor="admin-email" className="bp-mono text-[9px] text-muted-foreground">Admin email</label>
+                <div className="relative">
+                  <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-nuclear" aria-hidden="true" />
                   <Input
+                    id="admin-email"
                     type="email"
+                    autoComplete="username"
                     placeholder="Admin Email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
-                    className="pl-11 h-12 bg-gray-50/80 dark:bg-white/10 border-gray-200/30 dark:border-white/20 text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-slate-500 focus:border-indigo-500/50 focus:ring-indigo-500/30 transition-all rounded-xl shadow-inner"
-                  />
-                </div>
-
-                <div className="relative group">
-                  <div className="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-gray-500 dark:text-slate-500 group-focus-within:text-indigo-400 transition-colors">
-                    <Lock className="h-5 w-5" />
-                  </div>
-                  <Input
-                    type="password"
-                    placeholder="Security Token"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                    className="pl-11 h-12 bg-gray-50/80 dark:bg-white/10 border-gray-200/30 dark:border-white/20 text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-slate-500 focus:border-indigo-500/50 focus:ring-indigo-500/30 transition-all rounded-xl shadow-inner"
+                    className="h-12 pl-11"
                   />
                 </div>
               </div>
 
-              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
-                <Button
-                  type="submit"
-                  className="w-full h-12 bg-gradient-to-r from-indigo-600 via-purple-600 to-blue-600 hover:from-indigo-500 hover:via-purple-500 hover:to-blue-500 text-white font-semibold text-lg rounded-xl border-none shadow-lg shadow-indigo-500/30 transition-all duration-300"
-                  disabled={loading}
-                >
-                  {loading ? (
-                    <span className="flex items-center gap-2">
-                      <Loader2 className="h-5 w-5 animate-spin" />
-                      Authenticating...
-                    </span>
-                  ) : (
-                    <span className="flex items-center gap-2">
-                      Initialize Session
-                      <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                    </span>
-                  )}
-                </Button>
-              </motion.div>
+              <div className="space-y-2">
+                <label htmlFor="admin-password" className="bp-mono text-[9px] text-muted-foreground">Security token</label>
+                <div className="relative">
+                  <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-nuclear" aria-hidden="true" />
+                  <Input
+                    id="admin-password"
+                    type="password"
+                    autoComplete="current-password"
+                    placeholder="Security Token"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                    className="h-12 pl-11"
+                  />
+                </div>
+              </div>
+
+              <Button type="submit" className="h-12 w-full rounded-none text-sm" disabled={loading}>
+                {loading ? (
+                  <span className="flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" />Authenticating…</span>
+                ) : (
+                  <span className="flex items-center gap-2">Initialize Session<ArrowRight className="h-4 w-4" /></span>
+                )}
+              </Button>
             </form>
 
-            <div className="mt-10 text-center pt-6 border-t border-gray-200/30 dark:border-white/10">
-              <p className="text-gray-600 dark:text-slate-500 text-sm tracking-wide">
-                Proprietary Access. Authorized Personnel Only.
-              </p>
+            <div className="mt-8 border-t border-border pt-5 text-center">
+              <p className="bp-mono text-[8px] text-muted-foreground">Authorized personnel only</p>
             </div>
           </CardContent>
         </Card>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
-          className="mt-8 text-center text-gray-600 dark:text-slate-500 text-sm"
-        >
-          &copy; {new Date().getFullYear()} Leul Ayfokru. All Rights Reserved.
-        </motion.p>
+        <p className="mt-6 text-center bp-mono text-[8px] text-muted-foreground">
+          &copy; {new Date().getFullYear()} Leul Ayfokru / Secure system
+        </p>
       </motion.div>
-    </div>
+    </main>
   );
 };
 

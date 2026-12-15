@@ -154,7 +154,7 @@ export function FeaturedProjectsWithFeedback() {
                 <CardTitle className="text-lg">
                   <Link to={`/projects/${project.id}`} className="hover:underline underline-offset-4">{project.title}</Link>
                   {project.featured && (
-                    <Star className="inline ml-2 h-4 w-4 text-yellow-500 fill-current" />
+                    <Star className="inline ml-2 h-4 w-4 text-nuclear fill-current" />
                   )}
                 </CardTitle>
                 <Badge

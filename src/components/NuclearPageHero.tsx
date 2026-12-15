@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils';
 
-export type NuclearPageVariant = 'about' | 'achievements' | 'blog' | 'skills' | 'projects' | 'contact';
+export type NuclearPageVariant = 'about' | 'achievements' | 'blog' | 'skills' | 'projects' | 'contact' | 'notfound' | 'auth';
 
 const diagramLabels: Record<NuclearPageVariant, { figure: string; caption: string; scale: string }> = {
   about: { figure: 'FIG. A / HUMAN ORIGIN', caption: 'CURIOSITY → KNOWLEDGE → CREATION', scale: 'PERSONAL HISTORY / ACTIVE' },
@@ -9,6 +9,8 @@ const diagramLabels: Record<NuclearPageVariant, { figure: string; caption: strin
   skills: { figure: 'FIG. D / CORE ASSEMBLY', caption: 'TOOLS AROUND A CURIOUS MIND', scale: 'TECHNICAL INVENTORY / ONLINE' },
   projects: { figure: 'FIG. E / DEPLOYED SYSTEMS', caption: 'FROM FIRST SKETCH TO WORKING PRODUCT', scale: 'BUILD ARCHIVE / ACCESSIBLE' },
   contact: { figure: 'FIG. F / OPEN FREQUENCY', caption: 'EVERY GOOD PRODUCT STARTS WITH A SIGNAL', scale: 'COMMUNICATION LINK / READY' },
+  notfound: { figure: 'FIG. X / SIGNAL LOST', caption: 'THIS COORDINATE DOES NOT EXIST', scale: 'NAVIGATION ERROR / 404' },
+  auth: { figure: 'FIG. G / SECURE CORE', caption: 'AUTHORIZED PERSONNEL ONLY', scale: 'ACCESS CONTROL / LOCKED' },
 };
 
 interface NuclearCloudProps {
@@ -27,6 +29,7 @@ export const NuclearCloud = ({ variant, className }: NuclearCloudProps) => {
       className={cn('nuclear-cloud text-nuclear', className)}
       aria-hidden="true"
       focusable="false"
+      data-testid={`nuclear-cloud-${variant}`}
     >
       <rect x="1" y="1" width="518" height="348" className="fill-background/30 stroke-border" />
       <path d="M26 58H494M26 108H494M26 158H494M26 208H494M26 258H494M90 24V292M170 24V292M250 24V292M330 24V292M410 24V292" className="stroke-border" strokeWidth="0.7" opacity="0.65" />

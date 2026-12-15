@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/compone
 import { ChevronLeft, ChevronRight, ExternalLink, Award } from 'lucide-react';
 import { format } from 'date-fns';
 import { usePageView } from '@/hooks/usePageView';
+import NuclearPageHero from '@/components/NuclearPageHero';
 
 type Achievement = {
   id: string; title: string; type: string; issuer: string | null; description: string | null;
@@ -33,16 +34,17 @@ const Achievements = () => {
   const imgs = active?.images || [];
 
   return (
-    <main className="pt-28 pb-20">
+    <main className="pb-20">
+      <NuclearPageHero
+        variant="achievements"
+        spec="SPEC.07 — RECOGNITION ARCHIVE"
+        title="Certificates & Achievements"
+        description="Credentials, awards and milestones — each one a measured point on an ongoing learning curve."
+      />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-        <div className="mb-10">
-          <p className="bp-label mb-3">SPEC.07 — RECOGNITION</p>
-          <h1 className="text-4xl md:text-5xl font-bold text-foreground">Certificates & Achievements</h1>
-          <p className="mt-3 text-muted-foreground max-w-2xl">Credentials, awards and milestones along the way.</p>
-        </div>
 
         {types.length > 2 && (
-          <div className="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Filter by type">
+          <div className="mb-8 flex flex-wrap gap-2 border-y border-border py-4" role="tablist" aria-label="Filter by type">
             {types.map((t) => (
               <Button key={t} role="tab" aria-selected={filter === t} size="sm" variant={filter === t ? 'default' : 'outline'} className="capitalize" onClick={() => setFilter(t)}>{t}</Button>
             ))}
@@ -57,12 +59,13 @@ const Achievements = () => {
               <motion.div key={a.id} initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
                 <button type="button" onClick={() => { setActive(a); setIdx(0); }} className="bp-card text-left w-full bg-card border border-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label={`View ${a.title}`}>
                   <div className="aspect-[4/3] bg-muted flex items-center justify-center overflow-hidden relative">
-                    {a.images?.[0] ? <img src={a.images[0]} alt="" className="w-full h-full object-cover" loading="lazy" /> : <Award className="h-10 w-10 text-muted-foreground" aria-hidden />}
+                    {a.images?.[0] ? <img src={a.images[0]} alt="" width={480} height={360} className="w-full h-full object-cover" loading="lazy" /> : <Award className="h-10 w-10 text-nuclear" aria-hidden />}
+                    <span className="absolute left-3 top-3 border border-border bg-background/85 px-2 py-1 bp-mono text-[9px] text-nuclear">CERT / {String(i + 1).padStart(2, '0')}</span>
                     {a.images?.length > 1 && <span className="absolute bottom-2 right-2 bp-mono text-[10px] bg-background/80 px-2 py-1 border border-border">+{a.images.length - 1}</span>}
                   </div>
                   <div className="p-5 space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <Badge variant="outline" className="capitalize bp-mono text-[10px]">{a.type}</Badge>
+                      <Badge variant="outline" className="capitalize bp-mono text-[10px] border-nuclear/40 text-nuclear">{a.type}</Badge>
                       {a.issued_date && <span className="bp-mono text-[10px] text-muted-foreground">{format(new Date(a.issued_date), 'MMM yyyy')}</span>}
                     </div>
                     <h2 className="text-lg font-semibold text-foreground">{a.title}</h2>

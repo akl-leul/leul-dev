@@ -17,6 +17,7 @@ import DOMPurify from 'dompurify';
 import { ComponentRenderer } from '@/components/admin/page-builder/ComponentRenderer';
 import { PageSection } from '@/components/admin/page-builder/types';
 import { Json } from '@/integrations/supabase/types';
+import { NuclearCloud } from '@/components/NuclearPageHero';
 
 interface DynamicPageData {
   id: string;
@@ -217,10 +218,12 @@ export default function DynamicPage() {
 
   // Render HTML content (legacy mode)
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 mt-16">
-      <article className="max-w-4xl mx-auto">
-        <header className="mb-8">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">{page.title}</h1>
+    <main className="relative isolate overflow-hidden px-4 py-24 sm:px-6 md:py-28 lg:px-8">
+      <NuclearCloud variant="blog" className="nuclear-detail-cloud" />
+      <article className="relative z-10 mx-auto max-w-4xl">
+        <header className="mb-8 border-b border-border pb-8">
+          <p className="bp-mono mb-4 text-[10px] text-nuclear">Supplementary file / Leul Ayfokru</p>
+          <h1 className="mb-4 text-3xl font-light sm:text-4xl md:text-5xl">{page.title}</h1>
           {page.meta_description && (
             <p className="text-lg text-muted-foreground">
               {page.meta_description}
@@ -235,6 +238,6 @@ export default function DynamicPage() {
           }}
         />
       </article>
-    </div>
+    </main>
   );
 }

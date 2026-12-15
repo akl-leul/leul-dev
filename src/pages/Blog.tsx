@@ -10,6 +10,7 @@ import { usePageView } from '@/hooks/usePageView';
 import { Calendar, Clock, Search, Tag, ArrowRight } from 'lucide-react';
 import { format } from 'date-fns';
 import { SITE_OWNER_ID } from '@/config/owner';
+import NuclearPageHero from '@/components/NuclearPageHero';
 import {
   Pagination,
   PaginationContent,
@@ -95,9 +96,15 @@ const Blog = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen py-16 bg-background">
+      <main className="min-h-screen pb-20">
+        <NuclearPageHero
+          variant="blog"
+          spec="SPEC.05 — RESEARCH TRANSMISSIONS"
+          title="Blog"
+          description="Notes from the lab and the code editor: practical tutorials, technical discoveries and ideas from my development journey."
+        />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-          <div className="animate-pulse max-w-6xl mx-auto">
+          <div className="animate-pulse max-w-6xl mx-auto" aria-label="Loading posts">
             <div className="h-10 bg-muted rounded w-1/3 mb-10 mx-auto" />
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[1, 2, 3, 4, 5, 6].map((i) => (
@@ -106,33 +113,22 @@ const Blog = () => {
             </div>
           </div>
         </div>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="min-h-screen py-16 bg-background">
+    <main className="min-h-screen pb-20">
+      <NuclearPageHero
+        variant="blog"
+        spec="SPEC.05 — RESEARCH TRANSMISSIONS"
+        title="Blog"
+        description="Notes from the lab and the code editor: practical tutorials, technical discoveries and ideas from my development journey."
+      />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-        {/* Header */}
-        <div className="relative text-center mb-20 bg-gradient-to-b from-primary/5 via-background to-primary/5 rounded-3xl py-24">
-          <div className="absolute inset-0 -z-10 overflow-hidden">
-            <div className="md:w-[200%] h-full bg-gradient-to-r from-primary/30 via-secondary/30 to-primary/30 blur-[180px] opacity-25"></div>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-foreground drop-shadow-md mb-3 md:mb-4">
-            Blog
-          </h1>
-          <p className="text-base sm:text-lg md:text-xl max-w-2xl mx-auto leading-relaxed text-muted-foreground drop-shadow-md px-4">
-            Thoughts, tutorials, and insights from my{' '}
-            <span className="font-semibold">development journey</span>.
-          </p>
-          <div className="mt-4 md:mt-6 flex justify-center">
-            <div className="h-1 w-20 md:w-24 bg-gradient-to-r from-primary to-secondary rounded-full shadow-lg"></div>
-          </div>
-        </div>
 
         {/* Search and Filter */}
-        <div className="mb-6 md:mb-8 flex flex-col md:flex-row md:items-center md:gap-4 space-y-3 md:space-y-0">
+        <div className="mb-8 flex flex-col border-y border-border py-4 md:flex-row md:items-center md:gap-4 space-y-3 md:space-y-0">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
@@ -293,7 +289,7 @@ const Blog = () => {
           </>
         )}
       </div>
-    </div>
+    </main>
   );
 };
 

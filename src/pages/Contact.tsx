@@ -9,8 +9,9 @@ import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { usePageView } from '@/hooks/usePageView';
-import { Mail, MapPin, Phone, Send, Sparkles } from 'lucide-react';
+import { Mail, MapPin, Phone, Send } from 'lucide-react';
 import { motion } from 'framer-motion';
+import NuclearPageHero from '@/components/NuclearPageHero';
 
 const contactSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -109,30 +110,14 @@ const Contact = () => {
   ];
 
   return (
-    <main className="min-h-screen bg-background py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
-        {/* Hero Header */}
-        <motion.header 
-          className="text-center mb-12 sm:mb-16 mt-8 sm:mt-12"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-            className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 mb-6"
-          >
-            <Sparkles className="w-8 h-8 text-primary" />
-          </motion.div>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-foreground mb-4">
-            {pageContent.title}
-          </h1>
-          <p className="max-w-xl mx-auto text-lg sm:text-xl text-muted-foreground">
-            {pageContent.description}
-          </p>
-        </motion.header>
+    <main className="min-h-screen pb-20">
+      <NuclearPageHero
+        variant="contact"
+        spec="SPEC.08 — OPEN FREQUENCY"
+        title={pageContent.title}
+        description={pageContent.description}
+      />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Contact Info Cards */}
@@ -149,10 +134,10 @@ const Contact = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 + index * 0.1 }}
               >
-                <Card3D className="h-full">
+                <Card3D className="bp-card h-full">
                   <Card3DContent className="p-6 flex items-center gap-4">
-                    <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                      <item.icon className="h-6 w-6 text-primary" />
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-nuclear/40 bg-nuclear/10">
+                      <item.icon className="h-5 w-5 text-nuclear" />
                     </div>
                     <div className="min-w-0">
                       <p className="font-medium text-foreground">{item.label}</p>
@@ -171,8 +156,9 @@ const Contact = () => {
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.4, duration: 0.5 }}
           >
-            <Card3D>
+            <Card3D className="bp-card">
               <Card3DHeader>
+                <p className="bp-mono text-[10px] text-nuclear">Incoming transmission</p>
                 <Card3DTitle className="text-2xl">Send Me a Message</Card3DTitle>
                 <Card3DDescription>
                   Fill out the form below and I'll get back to you as soon as possible

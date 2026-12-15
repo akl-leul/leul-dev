@@ -307,7 +307,7 @@ export function ProjectFeedback({
                             {format(new Date(feedback.created_at), "MMM dd, yyyy")}
                           </p>
                         </div>
-                        <Badge variant="secondary" className="bg-green-100 text-green-800">
+                        <Badge variant="outline" className="border-nuclear/40 text-nuclear">
                           Approved
                         </Badge>
                       </div>
@@ -319,8 +319,8 @@ export function ProjectFeedback({
                       {feedback.response_message && (
                         <div className="mt-4 p-3 bg-muted rounded-lg">
                           <div className="flex items-center gap-2 mb-2">
-                            <ThumbsUp className="h-4 w-4 text-blue-500" />
-                            <span className="text-sm font-medium text-blue-700">Project Owner Response</span>
+                            <ThumbsUp className="h-4 w-4 text-nuclear" />
+                            <span className="text-sm font-medium text-nuclear">Project Owner Response</span>
                           </div>
                           <p className="text-sm text-muted-foreground whitespace-pre-wrap">
                             {feedback.response_message}

@@ -28,6 +28,7 @@ import '@/components/admin/blog-editor.css';
 import '@/components/admin/blog-content.css';
 import { ShareDropdown } from "@/components/ui/share-dropdown";
 import { motion } from "framer-motion";
+import { NuclearCloud } from "@/components/NuclearPageHero";
 
 interface Post {
   id: number;
@@ -452,8 +453,9 @@ const BlogPost = () => {
   }
 
   return (
-    <div className="min-h-screen py-16">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <main className="relative isolate min-h-screen overflow-hidden py-16">
+      <NuclearCloud variant="blog" className="nuclear-detail-cloud" />
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
           {/* Back Button */}
           <motion.div
@@ -480,7 +482,7 @@ const BlogPost = () => {
                   transition={{ duration: 0.5 }}
                 >
                   {post.featured_image && (
-                    <Card3D className="mb-8 overflow-hidden">
+                    <Card3D className="bp-card mb-8 overflow-hidden">
                       <Card3DImage src={post.featured_image} alt={post.title} className="aspect-video" />
                     </Card3D>
                   )}
@@ -525,7 +527,7 @@ const BlogPost = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2, duration: 0.5 }}
                 >
-                  <Card3D className="mb-8">
+                  <Card3D className="bp-card mb-8">
                     <Card3DContent className="p-6 sm:p-8">
                       <div 
                         className="blog-content prose prose-neutral dark:prose-invert prose-lg max-w-none"
@@ -908,8 +910,9 @@ const BlogPost = () => {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.3, duration: 0.5 }}
               >
-                <Card3D>
+                <Card3D className="bp-card">
                   <Card3DHeader>
+                    <p className="bp-mono text-[9px] text-nuclear">Next transmissions</p>
                     <Card3DTitle className="text-lg">Related Posts</Card3DTitle>
                   </Card3DHeader>
                   <Card3DContent>
@@ -963,7 +966,7 @@ const BlogPost = () => {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 

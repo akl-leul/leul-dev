@@ -255,12 +255,12 @@ export function FeedbackWidget({
                   {feedback.content}
                 </p>
                 {feedback.response_message && (
-                  <div className="mt-2 p-2 bg-blue-50 rounded text-xs">
+                  <div className="mt-2 border border-nuclear/20 bg-nuclear/10 p-2 text-xs">
                     <div className="flex items-center gap-1 mb-1">
-                      <ThumbsUp className="h-3 w-3 text-blue-500" />
-                      <span className="font-medium text-blue-700">Response</span>
+                      <ThumbsUp className="h-3 w-3 text-nuclear" />
+                      <span className="font-medium text-nuclear">Response</span>
                     </div>
-                    <p className="text-blue-600">{feedback.response_message}</p>
+                    <p className="text-muted-foreground">{feedback.response_message}</p>
                   </div>
                 )}
               </div>
@@ -377,7 +377,7 @@ export function FeedbackWidget({
                         {format(new Date(feedback.created_at), "MMM dd, yyyy")}
                       </p>
                     </div>
-                    <Badge variant="secondary" className="bg-green-100 text-green-800 text-xs">
+                    <Badge variant="outline" className="border-nuclear/40 text-nuclear text-xs">
                       Approved
                     </Badge>
                   </div>
@@ -387,12 +387,12 @@ export function FeedbackWidget({
                   </p>
 
                   {feedback.response_message && (
-                    <div className="mt-3 p-2 bg-blue-50 rounded">
+                    <div className="mt-3 border border-nuclear/20 bg-nuclear/10 p-2">
                       <div className="flex items-center gap-1 mb-1">
-                        <ThumbsUp className="h-3 w-3 text-blue-500" />
-                        <span className="text-xs font-medium text-blue-700">Project Owner Response</span>
+                        <ThumbsUp className="h-3 w-3 text-nuclear" />
+                        <span className="text-xs font-medium text-nuclear">Project Owner Response</span>
                       </div>
-                      <p className="text-xs text-blue-600">
+                      <p className="text-xs text-muted-foreground">
                         {feedback.response_message}
                       </p>
                     </div>

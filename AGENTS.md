@@ -3,4 +3,5 @@
 - Hero totals use an isolated count-up component with a tested easing function and reduced-motion bypass; this preserves exact database totals without announcing every animation frame.
 - Experience entries use an accessible expandable chronological ledger, not animated cards; this separates intentional detail transitions from card hover behavior.
 - Nuclear motifs are static decorative schematics with aria-hidden and a dedicated semantic accent token; this preserves blueprint styling without adding distracting motion.
+- Public page mastheads and detail watermarks use `NuclearPageHero` / `NuclearCloud`; page variants change the scientific composition while preserving one blueprint system and leaving admin untouched.
 - GitHub language stats are a remote image with an accessible error fallback and repository link; this avoids treating repository language distribution as proficiency.
