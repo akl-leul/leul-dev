@@ -80,9 +80,7 @@ const Auth = () => {
       </AnimatePresence>
 
       <motion.div
-        initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: reduceMotion ? 0 : 0.4 }}
+        initial={false}
         className="relative z-10 w-full max-w-md"
       >
         <Card className="bp-card overflow-hidden">

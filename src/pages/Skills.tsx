@@ -53,7 +53,7 @@ const Skills = () => {
             {languagesUnavailable ? (
               <p role="status" className="text-[12px] text-muted-foreground">Language stats are temporarily unavailable. Explore my repositories on GitHub instead.</p>
             ) : (
-              <img ref={languagesImage} src="https://github-readme-stats.vercel.app/api/top-langs/?username=akl-leul&layout=compact" alt="Most used languages in akl-leul’s public GitHub repositories" width={300} height={165} className="w-full h-auto grayscale" loading="lazy" onError={() => setLanguagesUnavailable(true)} />
+              <img ref={languagesImage} src="https://github-readme-stats.vercel.app/api/top-langs/?username=akl-leul&layout=compact&theme=dark&hide_border=true" alt="Most used languages in akl-leul’s public GitHub repositories" width={300} height={165} className="w-full h-auto grayscale" loading="lazy" onError={() => setLanguagesUnavailable(true)} />
             )}
           </div>
         </section>

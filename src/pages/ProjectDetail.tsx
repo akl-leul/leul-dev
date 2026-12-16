@@ -12,7 +12,6 @@ import { marked } from "marked";
 import DOMPurify from "dompurify";
 import { ImageLightbox } from "@/components/ui/image-lightbox";
 import { ShareDropdown } from "@/components/ui/share-dropdown";
-import { motion } from "framer-motion";
 import { NuclearCloud } from "@/components/NuclearPageHero";
 
 interface Project {
@@ -124,11 +123,8 @@ const ProjectDetail = () => {
       <NuclearCloud variant="projects" className="nuclear-detail-cloud" />
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
         {/* Back Button */}
-        <motion.div 
+        <div
           className="mb-6 mt-16"
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.3 }}
         >
           <Button variant="outline" asChild>
             <Link to="/projects">
@@ -136,18 +132,14 @@ const ProjectDetail = () => {
               Back to Projects
             </Link>
           </Button>
-        </motion.div>
+        </div>
 
         {/* Hero Section with Image */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
+        <div>
           {allImages.length > 0 && (
             <Card3D className="bp-card mb-8 overflow-hidden">
               <div className="relative group">
-                <motion.img
+                <img
                   src={allImages[currentImageIndex]}
                   alt={`${project.title} - Image ${currentImageIndex + 1}`}
                   className="w-full h-72 sm:h-96 lg:h-[28rem] object-cover cursor-pointer"
@@ -204,18 +196,15 @@ const ProjectDetail = () => {
               </div>
             </Card3D>
           )}
-        </motion.div>
+        </div>
 
         {/* Thumbnail Strip */}
         {allImages.length > 1 && (
-          <motion.div 
+          <div
             className="mb-8 flex gap-3 overflow-x-auto pb-2"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
           >
             {allImages.map((img, index) => (
-              <motion.button
+              <button
                 key={index}
                 onClick={() => setCurrentImageIndex(index)}
                 onDoubleClick={() => openLightbox(index)}
@@ -229,9 +218,9 @@ const ProjectDetail = () => {
                   alt={`Thumbnail ${index + 1}`}
                   className="w-24 h-16 object-cover"
                 />
-              </motion.button>
+              </button>
             ))}
-          </motion.div>
+          </div>
         )}
 
         <ImageLightbox
@@ -243,11 +232,7 @@ const ProjectDetail = () => {
         />
 
         {/* Project Header Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1, duration: 0.5 }}
-        >
+        <div>
           <Card3D className="bp-card mb-8">
             <Card3DHeader>
               <div className="flex items-start justify-between flex-wrap gap-4">
@@ -306,14 +291,10 @@ const ProjectDetail = () => {
               </div>
             </Card3DContent>
           </Card3D>
-        </motion.div>
+        </div>
 
         {/* Tech Stack */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.5 }}
-        >
+        <div>
           <Card3D className="bp-card mb-8">
             <Card3DHeader>
               <Card3DTitle>Technologies Used</Card3DTitle>
@@ -321,35 +302,28 @@ const ProjectDetail = () => {
             <Card3DContent>
               <div className="flex flex-wrap gap-2">
                 {project.tech_stack.map((tech, index) => (
-                  <motion.div
+                  <div
                     key={tech}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.3 + index * 0.05 }}
                   >
                     <Badge variant="secondary" className="text-sm px-3 py-1">
                       {tech}
                     </Badge>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </Card3DContent>
           </Card3D>
-        </motion.div>
+        </div>
 
         {/* Project Content */}
         {project.content && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.5 }}
-          >
+          <div>
             <Card3D className="bp-card mb-8">
               <Card3DHeader>
                 <Card3DTitle>About This Project</Card3DTitle>
               </Card3DHeader>
               <Card3DContent>
-                <div 
+                <div
                   className="prose prose-sm max-w-none dark:prose-invert"
                   dangerouslySetInnerHTML={{ 
                     __html: DOMPurify.sanitize(
@@ -361,22 +335,18 @@ const ProjectDetail = () => {
                 />
               </Card3DContent>
             </Card3D>
-          </motion.div>
+          </div>
         )}
 
         {/* Feedback Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.5 }}
-        >
+        <div>
           <ProjectFeedback 
             projectId={project.id} 
             projectTitle={project.title}
             showForm={true}
             showFeedbacks={true}
           />
-        </motion.div>
+        </div>
       </div>
     </main>
   );

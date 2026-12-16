@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { supabase } from '@/integrations/supabase/client';
@@ -56,6 +56,19 @@ const About = () => {
   const [experiences, setExperiences] = useState<Experience[]>([]);
   const [loading, setLoading] = useState(true);
   const [languagesUnavailable, setLanguagesUnavailable] = useState(false);
+  const [avatarUnavailable, setAvatarUnavailable] = useState(false);
+  const languagesImage = useRef<HTMLImageElement>(null);
+  const avatarImage = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const image = languagesImage.current;
+    if (image?.complete && image.naturalWidth === 0) setLanguagesUnavailable(true);
+  }, []);
+
+  useEffect(() => {
+    const image = avatarImage.current;
+    if (image?.complete && image.naturalWidth === 0) setAvatarUnavailable(true);
+  }, [profile.avatar_url]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -128,17 +141,19 @@ const About = () => {
                     <span className="absolute -left-px -top-px z-10 h-5 w-5 border-l-2 border-t-2 border-nuclear" aria-hidden="true" />
                     <span className="absolute -bottom-px -right-px z-10 h-5 w-5 border-b-2 border-r-2 border-nuclear" aria-hidden="true" />
                     <img
-                      src={profile.avatar_url}
+                      ref={avatarImage}
+                      src={avatarUnavailable ? '/leul-portrait.png' : profile.avatar_url}
                       alt={`Portrait of ${profile.name}`}
                       width={260}
                       height={260}
                       loading="lazy"
+                      onError={() => setAvatarUnavailable(true)}
                       className="h-full w-full object-cover grayscale"
                     />
                   </div>
                   <div className="mt-6 text-center">
                     <h2 className="text-2xl font-medium text-foreground">{profile.name}</h2>
-                    <p className="mt-1 bp-mono text-[9px] text-nuclear">{profile.bio}</p>
+                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{profile.bio}</p>
                   </div>
                   <div className="mt-5 space-y-3 border-y border-border py-4 text-xs text-muted-foreground">
                     <div className="flex items-center gap-2">
@@ -225,7 +240,8 @@ const About = () => {
                   ) : (
                     <a href="https://github.com/akl-leul" target="_blank" rel="noopener noreferrer" aria-label="View GitHub repositories" className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-nuclear">
                       <img
-                        src="https://github-readme-stats.vercel.app/api/top-langs/?username=akl-leul&layout=compact&theme=transparent&hide_border=true"
+                        ref={languagesImage}
+                        src="https://github-readme-stats.vercel.app/api/top-langs/?username=akl-leul&layout=compact&theme=dark&hide_border=true"
                         alt="Most used programming languages on GitHub"
                         width={460}
                         height={165}

@@ -10,7 +10,6 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { usePageView } from '@/hooks/usePageView';
 import { Mail, MapPin, Phone, Send } from 'lucide-react';
-import { motion } from 'framer-motion';
 import NuclearPageHero from '@/components/NuclearPageHero';
 
 const contactSchema = z.object({
@@ -121,18 +120,12 @@ const Contact = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Contact Info Cards */}
-          <motion.section 
+          <section
             className="space-y-4"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3, duration: 0.5 }}
           >
             {contactItems.map((item, index) => (
-              <motion.div
+              <div
                 key={item.label}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 + index * 0.1 }}
               >
                 <Card3D className="bp-card h-full">
                   <Card3DContent className="p-6 flex items-center gap-4">
@@ -145,16 +138,13 @@ const Contact = () => {
                     </div>
                   </Card3DContent>
                 </Card3D>
-              </motion.div>
+              </div>
             ))}
-          </motion.section>
+          </section>
 
           {/* Contact Form */}
-          <motion.section 
+          <section
             className="lg:col-span-2"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.4, duration: 0.5 }}
           >
             <Card3D className="bp-card">
               <Card3DHeader>
@@ -251,7 +241,7 @@ const Contact = () => {
                 </form>
               </Card3DContent>
             </Card3D>
-          </motion.section>
+          </section>
         </div>
       </div>
     </main>

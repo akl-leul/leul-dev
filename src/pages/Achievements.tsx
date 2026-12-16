@@ -56,7 +56,7 @@ const Achievements = () => {
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {shown.map((a, i) => (
-              <motion.div key={a.id} initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
+              <div key={a.id}>
                 <button type="button" onClick={() => { setActive(a); setIdx(0); }} className="bp-card text-left w-full bg-card border border-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label={`View ${a.title}`}>
                   <div className="aspect-[4/3] bg-muted flex items-center justify-center overflow-hidden relative">
                     {a.images?.[0] ? <img src={a.images[0]} alt="" width={480} height={360} className="w-full h-full object-cover" loading="lazy" /> : <Award className="h-10 w-10 text-nuclear" aria-hidden />}
@@ -72,7 +72,7 @@ const Achievements = () => {
                     {a.issuer && <p className="text-sm text-muted-foreground">{a.issuer}</p>}
                   </div>
                 </button>
-              </motion.div>
+              </div>
             ))}
           </div>
         )}

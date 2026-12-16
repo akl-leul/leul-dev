@@ -27,7 +27,6 @@ import { marked } from 'marked';
 import '@/components/admin/blog-editor.css';
 import '@/components/admin/blog-content.css';
 import { ShareDropdown } from "@/components/ui/share-dropdown";
-import { motion } from "framer-motion";
 import { NuclearCloud } from "@/components/NuclearPageHero";
 
 interface Post {
@@ -458,41 +457,30 @@ const BlogPost = () => {
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
           {/* Back Button */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.3 }}
-          >
+          <div>
             <Button variant="ghost" asChild className="mb-8 mt-8">
               <Link to="/blog">
                 <ArrowLeft className="h-4 w-4 mr-2" />
                 Back to Blog
               </Link>
             </Button>
-          </motion.div>
+          </div>
 
           <div className="w-full grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Main Content */}
             <div className="lg:col-span-2">
               <article>
                 {/* Post Header with Featured Image */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5 }}
-                >
+                <div>
                   {post.featured_image && (
                     <Card3D className="bp-card mb-8 overflow-hidden">
                       <Card3DImage src={post.featured_image} alt={post.title} className="aspect-video" />
                     </Card3D>
                   )}
-                </motion.div>
+                </div>
 
-                <motion.header 
+                <header
                   className="mb-8"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1, duration: 0.5 }}
                 >
                   <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
                     {post.title}
@@ -519,17 +507,13 @@ const BlogPost = () => {
                       <span>by Leul Ayfokru</span>
                     </div>
                   </div>
-                </motion.header>
+                </header>
 
                 {/* Post Content */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2, duration: 0.5 }}
-                >
+                <div>
                   <Card3D className="bp-card mb-8">
                     <Card3DContent className="p-6 sm:p-8">
-                      <div 
+                      <div
                         className="blog-content prose prose-neutral dark:prose-invert prose-lg max-w-none"
                         dangerouslySetInnerHTML={{ 
                           __html: DOMPurify.sanitize(
@@ -545,7 +529,7 @@ const BlogPost = () => {
                       />
                     </Card3DContent>
                   </Card3D>
-                </motion.div>
+                </div>
 
                 {/* Share & Like Section */}
                 <section className="mt-8 flex items-center gap-4 flex-wrap">
@@ -904,11 +888,8 @@ const BlogPost = () => {
 
             {/* Sidebar */}
             <aside className="lg:col-span-1">
-              <motion.div 
+              <div
                 className="sticky top-24"
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.3, duration: 0.5 }}
               >
                 <Card3D className="bp-card">
                   <Card3DHeader>
@@ -923,11 +904,8 @@ const BlogPost = () => {
                     ) : (
                       <div className="space-y-4">
                         {relatedPosts.map((relatedPost, index) => (
-                          <motion.div
+                          <div
                             key={relatedPost.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.4 + index * 0.1 }}
                           >
                             <Link
                               to={`/blog/${relatedPost.slug}`}
@@ -955,13 +933,13 @@ const BlogPost = () => {
                                 </div>
                               </div>
                             </Link>
-                          </motion.div>
+                          </div>
                         ))}
                       </div>
                     )}
                   </Card3DContent>
                 </Card3D>
-              </motion.div>
+              </div>
             </aside>
           </div>
         </div>
