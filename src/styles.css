@@ -501,6 +501,19 @@ All colors MUST be HSL.
         content: ""; position: absolute; right: 10px; bottom: 10px; width: 14px; height: 14px; z-index: 2; pointer-events: none;
         border-right: 2px solid hsl(var(--bp-cyan, var(--primary))); border-bottom: 2px solid hsl(var(--bp-cyan, var(--primary)));
     }
+    /* Blog and project builds use the atomic accent without leaving the monochrome system. */
+    .bp-card-nuclear {
+        border-color: color-mix(in oklab, var(--nuclear) 42%, hsl(var(--border))) !important;
+        background:
+            linear-gradient(color-mix(in oklab, var(--nuclear) 9%, transparent) 1px, transparent 1px) 0 0 / 100% 24px,
+            radial-gradient(circle at 100% 0, color-mix(in oklab, var(--nuclear) 14%, transparent), transparent 42%),
+            linear-gradient(160deg, hsl(var(--card)) 0%, color-mix(in oklab, var(--nuclear) 5%, hsl(var(--background))) 100%) !important;
+    }
+    .bp-card-nuclear::before {
+        background: repeating-linear-gradient(135deg, var(--nuclear) 0 8px, color-mix(in oklab, var(--nuclear) 20%, transparent) 8px 14px);
+    }
+    .bp-card-nuclear::after { border-color: var(--nuclear); }
+    .bp-card-nuclear h3 { color: var(--nuclear) !important; }
     .bp-glow { transition: box-shadow .25s, border-color .25s; }
     .bp-glow:hover { border-color: hsl(var(--primary)); box-shadow: 0 0 0 1px hsl(var(--primary) / .4), 0 0 24px -6px hsl(var(--primary) / .6); }
     .bp-stripe { height: 3px; background: linear-gradient(90deg, hsl(var(--bp-cyan, var(--primary))) 0 33%, hsl(var(--primary)) 33% 66%, hsl(var(--bp-red, var(--destructive))) 66%); }
