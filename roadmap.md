@@ -18,3 +18,6 @@
 - [x] Apply nuclear hazard-yellow coloring to blog and project cards.
 - [x] Redesign the Create Blog Post screen without changing publishing behavior.
 - [x] Check the blog editor build and existing tests, then save the changes.
+
+- [x] Refresh blog and project detail layouts; preserve existing actions.
+- [x] Verify detail pages on desktop and mobile and save changes.

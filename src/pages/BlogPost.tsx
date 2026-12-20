@@ -452,13 +452,13 @@ const BlogPost = () => {
   }
 
   return (
-    <main className="relative isolate min-h-screen overflow-hidden py-16">
+    <main className="detail-page relative isolate min-h-screen overflow-hidden pb-20 pt-28 md:pt-36">
       <NuclearCloud variant="blog" className="nuclear-detail-cloud" />
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-7xl mx-auto">
           {/* Back Button */}
           <div>
-            <Button variant="ghost" asChild className="mb-8 mt-8">
+            <Button variant="ghost" asChild className="mb-6">
               <Link to="/blog">
                 <ArrowLeft className="h-4 w-4 mr-2" />
                 Back to Blog
@@ -466,28 +466,17 @@ const BlogPost = () => {
             </Button>
           </div>
 
-          <div className="w-full grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Main Content */}
-            <div className="lg:col-span-2">
-              <article>
-                {/* Post Header with Featured Image */}
-                <div>
-                  {post.featured_image && (
-                    <Card3D className="bp-card mb-8 overflow-hidden">
-                      <Card3DImage src={post.featured_image} alt={post.title} className="aspect-video" />
-                    </Card3D>
-                  )}
-                </div>
-
-                <header
-                  className="mb-8"
+                          <header
+                  className="detail-masthead"
                 >
-                  <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
-                    {post.title}
+                  <p className="bp-mono mb-5 flex items-center gap-3 text-[10px] text-nuclear"><span className="nuclear-hazard h-2 w-10" aria-hidden="true" />Transmission log / Article</p>
+                  <h1 className="detail-title max-w-4xl mb-6">
+                    {post.title}<span className="text-nuclear">.</span>
                   </h1>
+                  {post.excerpt && <p className="mb-7 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">{post.excerpt}</p>}
 
                   {/* Post Meta */}
-                  <div className="flex flex-wrap items-center gap-4 text-muted-foreground">
+                  <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border pt-5 text-xs text-muted-foreground">
                     <div className="flex items-center gap-2">
                       <Calendar className="h-4 w-4" />
                       <span>
@@ -508,13 +497,28 @@ const BlogPost = () => {
                     </div>
                   </div>
                 </header>
+          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-12">
+            {/* Main Content */}
+            <div className="min-w-0">
+              <article>
+                {/* Post Header with Featured Image */}
+                <div>
+                  {post.featured_image && (
+                    <div className="detail-panel mb-8 overflow-hidden">
+                      <div className="detail-panel-label">01 / Cover notes</div>
+                      <img src={post.featured_image} alt={post.title} width={1200} height={675} fetchPriority="high" className="aspect-video w-full object-cover" />
+                    </div>
+                  )}
+                </div>
+
+
 
                 {/* Post Content */}
                 <div>
-                  <Card3D className="bp-card mb-8">
-                    <Card3DContent className="p-6 sm:p-8">
+                  <Card3D className="detail-panel mb-8">
+                    <Card3DContent className="p-5 sm:p-8 lg:p-10">
                       <div
-                        className="blog-content prose prose-neutral dark:prose-invert prose-lg max-w-none"
+                        className="blog-content detail-prose prose dark:prose-invert max-w-none"
                         dangerouslySetInnerHTML={{ 
                           __html: DOMPurify.sanitize(
                             post.content.trim().startsWith('<') 
@@ -532,7 +536,7 @@ const BlogPost = () => {
                 </div>
 
                 {/* Share & Like Section */}
-                <section className="mt-8 flex items-center gap-4 flex-wrap">
+                <section aria-label="Share and like article" className="mt-8 flex flex-wrap items-center gap-4 border-y border-border py-5">
                   <ShareDropdown
                     title={post.title}
                     description={post.excerpt || ""}
@@ -545,8 +549,8 @@ const BlogPost = () => {
                     size="sm"
                     onClick={handleLike}
                     className={`flex items-center gap-2 ${
-                      liked ? "text-red-500 border-red-500/50" : "text-muted-foreground"
-                    } hover:text-red-500`}
+                      liked ? "text-nuclear border-nuclear/50" : "text-muted-foreground"
+                    } hover:text-nuclear`}
                   >
                     {liked ? (
                       <Heart className="h-4 w-4 fill-current" />
@@ -560,12 +564,12 @@ const BlogPost = () => {
                 {/* Comments Section */}
                 <section className="mt-12">
                   <h3 className="text-2xl font-bold mb-6 flex items-center gap-2">
-                    <MessageCircle className="h-6 w-6" />
+                    <MessageCircle className="h-6 w-6 text-nuclear" />
                     Comments ({comments.length})
                   </h3>
 
                   {/* Comment Form */}
-                  <Card className="mb-8">
+                  <Card className="detail-panel mb-8">
                     <CardContent className="p-6">
                       <h4 className="text-lg font-semibold mb-4">
                         Leave a Comment
@@ -668,9 +672,9 @@ const BlogPost = () => {
                                       }
                                       className={`flex items-center gap-1 ${
                                         commentLikes[comment.id]
-                                          ? "text-red-500"
+                                          ? "text-nuclear"
                                           : "text-muted-foreground"
-                                      } hover:text-red-500`}
+                                      } hover:text-nuclear`}
                                     >
                                       {commentLikes[comment.id] ? (
                                         <ThumbsUp className="h-4 w-4 fill-current" />
@@ -825,9 +829,9 @@ const BlogPost = () => {
                                             }
                                             className={`flex items-center gap-1 text-xs ${
                                               commentLikes[reply.id]
-                                                ? "text-red-500"
+                                                ? "text-nuclear"
                                                 : "text-muted-foreground"
-                                            } hover:text-red-500`}
+                                            } hover:text-nuclear`}
                                           >
                                             {commentLikes[reply.id] ? (
                                               <ThumbsUp className="h-3 w-3 fill-current" />
@@ -868,7 +872,7 @@ const BlogPost = () => {
 
                 {/* Post Footer */}
                 <footer className="mt-12 pt-8 border-t border-border">
-                  <div className="flex justify-between items-center">
+                  <div className="flex flex-wrap justify-between items-center gap-5">
                     <Button variant="outline" asChild>
                       <Link to="/blog">
                         <ArrowLeft className="h-4 w-4 mr-2" />
@@ -887,11 +891,11 @@ const BlogPost = () => {
             </div>
 
             {/* Sidebar */}
-            <aside className="lg:col-span-1">
+            <aside className="min-w-0">
               <div
                 className="sticky top-24"
               >
-                <Card3D className="bp-card">
+                <Card3D className="detail-panel">
                   <Card3DHeader>
                     <p className="bp-mono text-[9px] text-nuclear">Next transmissions</p>
                     <Card3DTitle className="text-lg">Related Posts</Card3DTitle>
@@ -911,17 +915,17 @@ const BlogPost = () => {
                               to={`/blog/${relatedPost.slug}`}
                               className="block group"
                             >
-                              <div className="space-y-2 p-3 rounded-lg hover:bg-muted/50 transition-colors">
+                              <div className="space-y-3 border-t border-border py-5">
                                 {relatedPost.featured_image && (
                                   <div className="aspect-video rounded-lg overflow-hidden">
                                     <img
                                       src={relatedPost.featured_image}
                                       alt={relatedPost.title}
-                                      className="w-full h-full object-cover"
+                                      loading="lazy" width={480} height={270} className="w-full h-full object-cover"
                                     />
                                   </div>
                                 )}
-                                <h4 className="font-semibold text-sm group-hover:text-primary transition-colors line-clamp-2">
+                                <h4 className="font-semibold text-base leading-snug text-nuclear line-clamp-3">
                                   {relatedPost.title}
                                 </h4>
                                 <div className="flex items-center gap-2 text-xs text-muted-foreground">

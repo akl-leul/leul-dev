@@ -552,3 +552,28 @@ All colors MUST be HSL.
     }
 }
 .blueprint .rounded-xl, .blueprint .rounded-lg { border-radius: var(--radius); }
+
+/* Detail pages: editorial reading canvas and technical project dossier. */
+@layer components {
+    .detail-navigation { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid hsl(var(--border)); padding-bottom: 1rem; }
+    .detail-masthead { padding: 2rem 0 2.5rem; }
+    .detail-title { font-size: clamp(2.25rem, 5vw, 4.75rem); font-weight: 600; line-height: 1.08; letter-spacing: -.045em !important; overflow-wrap: anywhere; }
+    .detail-panel { position: relative; height: auto; border: 1px solid color-mix(in oklab, var(--nuclear) 24%, hsl(var(--border))); border-radius: 0; background: linear-gradient(135deg, color-mix(in oklab, var(--nuclear) 4%, hsl(var(--card))), hsl(var(--card) / .94)); box-shadow: none; }
+    .detail-panel-label { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 1.5rem; border-bottom: 1px solid hsl(var(--border)); font: 10px "IBM Plex Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--nuclear); }
+    .detail-prose { font-size: 1rem; line-height: 1.85; overflow-wrap: anywhere; color: hsl(var(--foreground) / .88); }
+    .detail-prose p { line-height: 1.85; color: hsl(var(--foreground) / .88); }
+    .detail-prose :is(h1,h2,h3,h4) { color: hsl(var(--foreground)); line-height: 1.25; letter-spacing: -.025em; }
+    .detail-prose h2 { margin-top: 2.5rem; font-size: clamp(1.5rem, 3vw, 2rem); }
+    .detail-prose a { color: var(--nuclear); text-underline-offset: 4px; }
+    .detail-prose blockquote { border-left: 3px solid var(--nuclear); background: color-mix(in oklab, var(--nuclear) 4%, transparent); padding: .5rem 1.25rem; }
+    .detail-prose :is(img,video,iframe) { max-width: 100%; border-radius: 0; }
+    .detail-prose img:hover { transform: none; }
+    .detail-prose pre { max-width: 100%; overflow-x: auto; border: 1px solid hsl(var(--border)); border-radius: 0; font-size: .85rem; }
+    .detail-prose table { display: block; max-width: 100%; overflow-x: auto; }
+    .detail-page .detail-panel > :last-child { margin-top: 0; }
+    @media (max-width: 639px) {
+        .detail-navigation > span { display: none; }
+        .detail-masthead { padding: 1.5rem 0 2rem; }
+        .detail-panel-label { padding: .875rem 1.25rem; font-size: 9px; }
+    }
+}
