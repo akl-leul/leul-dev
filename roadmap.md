@@ -15,3 +15,6 @@
 - [x] Extend the nuclear-blueprint system across every public page, leaving admin unchanged.
 - [x] Give About, Achievements, Blog and Skills distinct mushroom-cloud compositions.
 - [x] Verify the redesigned pages on desktop and mobile, then save the changes.
+- [x] Apply nuclear hazard-yellow coloring to blog and project cards.
+- [x] Redesign the Create Blog Post screen without changing publishing behavior.
+- [x] Check the blog editor build and existing tests, then save the changes.

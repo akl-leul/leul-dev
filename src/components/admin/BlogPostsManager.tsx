@@ -6,15 +6,14 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Pencil, Trash2, Eye, Plus, Tag, Search, X } from 'lucide-react';
+import { Pencil, Trash2, Eye, Plus, Tag, Search, X, Clock3, FileText, Globe2, Image as ImageIcon, Save, Settings2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useNavigate } from '@/lib/router-compat';
 import { ImageCropUpload } from './ImageCropUpload';
 import { RichTextEditor } from './RichTextEditor';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { usePagination } from '@/hooks/usePagination';
 import { TablePagination } from './TablePagination';
 import { BulkActions, useBulkSelection, createBulkDeleteAction, createBulkPublishAction, createBulkUnpublishAction } from './BulkActions';
@@ -478,97 +477,199 @@ export const BlogPostsManager = () => {
       </div>
 
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="max-w-4xl max-h-[90vh]">
-          <DialogHeader>
-            <DialogTitle>{editingPost ? 'Edit Blog Post' : 'Create New Blog Post'}</DialogTitle>
-          </DialogHeader>
-          <form onSubmit={handleSave} className="space-y-4">
-            <Tabs defaultValue="basic" className="w-full">
-              <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="basic">Basic Info</TabsTrigger>
-                <TabsTrigger value="content">Content</TabsTrigger>
-                <TabsTrigger value="meta">Metadata</TabsTrigger>
-              </TabsList>
-              
-              <div className="max-h-[60vh] overflow-y-auto px-1 mt-4">
-                <TabsContent value="basic" className="space-y-4 mt-0 data-[state=inactive]:hidden" forceMount>
-                  <div>
-                    <Label htmlFor="title">Title *</Label>
-                    <Input id="title" name="title" defaultValue={editingPost?.title || ''} required />
+        <DialogContent className="w-[calc(100vw-2rem)] max-w-[1320px] h-[92vh] max-h-[92vh] p-0 gap-0 overflow-hidden sm:rounded-2xl">
+          <div className="flex h-full min-h-0 flex-col">
+            <DialogHeader className="shrink-0 border-b bg-muted/20 px-5 py-5 pr-14 text-left sm:px-8">
+              <div className="flex items-center gap-4">
+                <div className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl border bg-background text-nuclear shadow-sm sm:flex">
+                  <FileText className="h-5 w-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="mb-1.5 flex items-center gap-2">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                      Content studio / {editingPost ? 'Edit entry' : 'New entry'}
+                    </span>
+                    <Badge variant="outline" className="h-5 px-2 text-[10px] font-normal">
+                      {editingPost ? 'Editing' : 'Draft'}
+                    </Badge>
                   </div>
-                  <div>
-                    <Label htmlFor="slug">Slug *</Label>
-                    <Input id="slug" name="slug" placeholder="url-friendly-title" defaultValue={editingPost?.slug || ''} required />
-                  </div>
-                  <div>
-                    <Label htmlFor="excerpt">Excerpt *</Label>
-                    <Textarea id="excerpt" name="excerpt" defaultValue={editingPost?.excerpt || ''} required rows={3} />
-                  </div>
-                  <div>
-                    <ImageCropUpload
-                      bucketName="blog-media"
-                      label="Featured Image"
-                      currentImageUrl={featuredImage || undefined}
-                      onImageUpdate={(url) => setFeaturedImage(url)}
-                      aspectRatio={16 / 9}
-                    />
-                  </div>
-                </TabsContent>
+                  <DialogTitle className="text-xl sm:text-2xl">
+                    {editingPost ? 'Edit Blog Post' : 'Create New Blog Post'}
+                  </DialogTitle>
+                  <DialogDescription className="mt-1">
+                    Shape your story, add the finishing details, and share it when it is ready.
+                  </DialogDescription>
+                </div>
+              </div>
+            </DialogHeader>
 
-                <TabsContent value="content" className="space-y-4 mt-0 data-[state=inactive]:hidden" forceMount>
-                  <div>
-                    <Label>Blog Post Content</Label>
-                    <RichTextEditor
-                      content={contentHtml}
-                      onChange={setContentHtml}
-                      placeholder="Write your blog post content..."
-                    />
-                  </div>
-                </TabsContent>
+            <form onSubmit={handleSave} className="flex min-h-0 flex-1 flex-col">
+              <div className="min-h-0 flex-1 overflow-y-auto lg:overflow-hidden">
+                <div className="grid lg:h-full lg:grid-cols-[minmax(0,1fr)_340px]">
+                  <main className="min-w-0 space-y-8 p-5 sm:p-8 lg:h-full lg:overflow-y-auto">
+                    <section aria-labelledby="story-details-heading" className="space-y-5">
+                      <div className="flex items-center gap-3 border-b pb-3">
+                        <span className="font-mono text-xs text-nuclear">01</span>
+                        <div>
+                          <h3 id="story-details-heading" className="font-semibold">Story details</h3>
+                          <p className="text-xs text-muted-foreground">The essentials readers see first.</p>
+                        </div>
+                      </div>
 
-                  <TabsContent value="meta" className="space-y-4 mt-0 data-[state=inactive]:hidden" forceMount>
-                    <div>
-                      <Label>Category</Label>
-                      <Select value={selectedCategoryId} onValueChange={setSelectedCategoryId}>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select a category" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="none">No Category</SelectItem>
-                          {categories.map(cat => (
-                            <SelectItem key={cat.id} value={cat.id.toString()}>
-                              {cat.name}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div>
-                      <Label className="flex items-center gap-2 mb-2">
-                        <Tag className="h-4 w-4" />
-                        Tags
-                      </Label>
                       <div className="space-y-2">
+                        <Label htmlFor="title">Post title <span className="text-destructive">*</span></Label>
+                        <Input
+                          id="title"
+                          name="title"
+                          defaultValue={editingPost?.title || ''}
+                          placeholder="Give your story a clear, memorable title"
+                          required
+                          className="h-auto border-0 bg-transparent px-0 py-1 text-2xl font-semibold tracking-tight shadow-none placeholder:text-muted-foreground/50 focus-visible:ring-0 focus-visible:ring-offset-0 sm:text-3xl"
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="slug">URL slug <span className="text-destructive">*</span></Label>
+                        <div className="flex h-10 items-center rounded-md border bg-muted/20 focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-background">
+                          <span className="border-r px-3 font-mono text-xs text-muted-foreground">/blog/</span>
+                          <Input
+                            id="slug"
+                            name="slug"
+                            placeholder="url-friendly-title"
+                            defaultValue={editingPost?.slug || ''}
+                            required
+                            className="border-0 bg-transparent font-mono text-sm shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="excerpt">Short excerpt <span className="text-destructive">*</span></Label>
+                        <Textarea
+                          id="excerpt"
+                          name="excerpt"
+                          defaultValue={editingPost?.excerpt || ''}
+                          placeholder="Summarize the post in two or three sentences. This appears on your blog cards."
+                          required
+                          rows={3}
+                          className="resize-none bg-muted/20 leading-relaxed"
+                        />
+                        <p className="text-xs text-muted-foreground">A concise summary helps readers decide to dive in.</p>
+                      </div>
+                    </section>
+
+                    <section aria-labelledby="post-content-heading" className="space-y-3">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-3">
+                          <span className="font-mono text-xs text-nuclear">02</span>
+                          <div>
+                            <h3 id="post-content-heading" className="font-semibold">Your story</h3>
+                            <p className="text-xs text-muted-foreground">Write and format the full article.</p>
+                          </div>
+                        </div>
+                        <Badge variant="secondary" className="font-normal">Rich text</Badge>
+                      </div>
+                      <RichTextEditor
+                        content={contentHtml}
+                        onChange={setContentHtml}
+                        placeholder="Start with a thought worth sharing..."
+                      />
+                    </section>
+                  </main>
+
+                  <aside className="min-w-0 space-y-4 border-t bg-muted/20 p-5 lg:h-full lg:overflow-y-auto lg:border-l lg:border-t-0">
+                    <div className="flex items-center gap-2 px-1 pb-1">
+                      <Settings2 className="h-4 w-4 text-muted-foreground" />
+                      <h3 className="text-sm font-semibold">Post settings</h3>
+                    </div>
+
+                    <section aria-labelledby="publishing-heading" className="space-y-4 rounded-xl border bg-background p-4 shadow-sm">
+                      <div className="flex items-center gap-2">
+                        <Globe2 className="h-4 w-4 text-nuclear" />
+                        <h4 id="publishing-heading" className="text-sm font-medium">Publishing</h4>
+                      </div>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="space-y-2">
+                          <Label htmlFor="status">Status</Label>
+                          <Select name="status" defaultValue={editingPost?.status || 'draft'}>
+                            <SelectTrigger id="status" className="w-full">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="draft">Draft</SelectItem>
+                              <SelectItem value="published">Published</SelectItem>
+                              <SelectItem value="archived">Archived</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="published">Visible</Label>
+                          <Select name="published" defaultValue={editingPost?.published ? 'true' : 'false'}>
+                            <SelectTrigger id="published" className="w-full">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="true">Yes</SelectItem>
+                              <SelectItem value="false">No</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="read_time" className="flex items-center gap-2">
+                          <Clock3 className="h-3.5 w-3.5" /> Read time
+                        </Label>
+                        <div className="flex items-center gap-2">
+                          <Input id="read_time" name="read_time" type="number" min="1" defaultValue={editingPost?.read_time || 5} required className="w-24" />
+                          <span className="text-sm text-muted-foreground">minutes</span>
+                        </div>
+                      </div>
+                    </section>
+
+                    <section aria-labelledby="organization-heading" className="space-y-4 rounded-xl border bg-background p-4 shadow-sm">
+                      <div className="flex items-center gap-2">
+                        <Tag className="h-4 w-4 text-nuclear" />
+                        <h4 id="organization-heading" className="text-sm font-medium">Organization</h4>
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="category">Category</Label>
+                        <Select value={selectedCategoryId} onValueChange={setSelectedCategoryId}>
+                          <SelectTrigger id="category" className="w-full">
+                            <SelectValue placeholder="Select a category" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="none">No Category</SelectItem>
+                            {categories.map(cat => (
+                              <SelectItem key={cat.id} value={cat.id.toString()}>
+                                {cat.name}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Tags</Label>
                         <div className="flex gap-2">
                           <Input
-                            placeholder="Add new tag..."
+                            aria-label="New tag name"
+                            placeholder="Add a tag..."
                             value={newTagName}
                             onChange={(e) => setNewTagName(e.target.value)}
                             onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddNewTag())}
-                            className="flex-1"
+                            className="min-w-0 flex-1"
                           />
-                          <Button type="button" variant="secondary" onClick={handleAddNewTag} disabled={!newTagName.trim()}>
+                          <Button type="button" variant="secondary" size="icon" onClick={handleAddNewTag} disabled={!newTagName.trim()} aria-label="Add tag">
                             <Plus className="h-4 w-4" />
                           </Button>
                         </div>
-                        <div className="flex flex-wrap gap-2 p-3 border rounded-md max-h-32 overflow-y-auto">
+                        <div className="flex max-h-32 flex-wrap gap-2 overflow-y-auto rounded-lg border bg-muted/20 p-3">
                           {tags.map(tag => (
-                            <label 
-                              key={tag.id} 
-                              className={`flex items-center gap-2 px-3 py-1.5 rounded-full border cursor-pointer transition-colors ${
-                                selectedTags.includes(tag.id) 
-                                  ? 'bg-primary text-primary-foreground border-primary' 
-                                  : 'hover:bg-muted'
+                            <label
+                              key={tag.id}
+                              className={`flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-xs transition-colors ${
+                                selectedTags.includes(tag.id)
+                                  ? 'border-primary bg-primary text-primary-foreground'
+                                  : 'bg-background hover:bg-muted'
                               }`}
                             >
                               <Checkbox
@@ -580,69 +681,67 @@ export const BlogPostsManager = () => {
                             </label>
                           ))}
                           {tags.length === 0 && (
-                            <span className="text-muted-foreground text-sm">No tags yet. Create one above!</span>
+                            <span className="text-xs text-muted-foreground">No tags yet. Create one above.</span>
                           )}
                         </div>
                       </div>
-                    </div>
-                    <div>
-                      <Label htmlFor="read_time">Read Time (minutes) *</Label>
-                      <Input id="read_time" name="read_time" type="number" min="1" defaultValue={editingPost?.read_time || 5} required />
-                    </div>
-                    <div>
-                      <Label htmlFor="status">Status</Label>
-                      <Select name="status" defaultValue={editingPost?.status || 'draft'}>
-                        <SelectTrigger>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="draft">Draft</SelectItem>
-                          <SelectItem value="published">Published</SelectItem>
-                          <SelectItem value="archived">Archived</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div>
-                      <Label htmlFor="published">Published</Label>
-                      <Select name="published" defaultValue={editingPost?.published ? 'true' : 'false'}>
-                        <SelectTrigger>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="true">Yes</SelectItem>
-                          <SelectItem value="false">No</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    {editingPost && (
-                      <>
-                        <div className="grid grid-cols-2 gap-4">
-                          <div>
-                            <Label>Views</Label>
-                            <Input value={editingPost.views} disabled />
-                          </div>
-                          <div>
-                            <Label>Likes Count</Label>
-                            <Input value={editingPost.likes_count} disabled />
-                          </div>
-                        </div>
+                    </section>
+
+                    <section aria-labelledby="cover-image-heading" className="space-y-3 rounded-xl border bg-background p-4 shadow-sm">
+                      <div className="flex items-center gap-2">
+                        <ImageIcon className="h-4 w-4 text-nuclear" />
                         <div>
-                          <Label>Published At</Label>
-                          <Input value={editingPost.published_at ? new Date(editingPost.published_at).toLocaleString() : 'Not published'} disabled />
+                          <h4 id="cover-image-heading" className="text-sm font-medium">Cover image</h4>
+                          <p className="text-xs text-muted-foreground">Landscape works best at 16:9.</p>
                         </div>
-                      </>
+                      </div>
+                      <ImageCropUpload
+                        bucketName="blog-media"
+                        label="Featured Image"
+                        currentImageUrl={featuredImage || undefined}
+                        onImageUpdate={(url) => setFeaturedImage(url)}
+                        aspectRatio={16 / 9}
+                      />
+                    </section>
+
+                    {editingPost && (
+                      <section aria-label="Post statistics" className="space-y-3 rounded-xl border bg-background p-4 text-sm shadow-sm">
+                        <h4 className="font-medium">Post activity</h4>
+                        <div className="grid grid-cols-2 gap-3">
+                          <div className="rounded-lg bg-muted/40 p-3">
+                            <span className="block text-xs text-muted-foreground">Views</span>
+                            <strong className="text-lg">{editingPost.views}</strong>
+                          </div>
+                          <div className="rounded-lg bg-muted/40 p-3">
+                            <span className="block text-xs text-muted-foreground">Likes</span>
+                            <strong className="text-lg">{editingPost.likes_count}</strong>
+                          </div>
+                        </div>
+                        <p className="text-xs leading-relaxed text-muted-foreground">
+                          Published: {editingPost.published_at ? new Date(editingPost.published_at).toLocaleString() : 'Not published yet'}
+                        </p>
+                      </section>
                     )}
-                  </TabsContent>
+                  </aside>
+                </div>
               </div>
-            </Tabs>
-            
-            <div className="flex gap-2 pt-4 border-t">
-              <Button type="submit">{editingPost ? 'Save Changes' : 'Create Post'}</Button>
-              <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>
-                Cancel
-              </Button>
-            </div>
-          </form>
+
+              <div className="flex shrink-0 flex-col-reverse gap-3 border-t bg-background px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+                <p className="hidden text-xs text-muted-foreground md:block">
+                  Your post is saved only when you select {editingPost ? 'Save changes' : 'Create post'}.
+                </p>
+                <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+                  <Button type="button" variant="ghost" onClick={() => setIsDialogOpen(false)}>
+                    Cancel
+                  </Button>
+                  <Button type="submit" className="sm:min-w-36">
+                    <Save className="mr-2 h-4 w-4" />
+                    {editingPost ? 'Save Changes' : 'Create Post'}
+                  </Button>
+                </div>
+              </div>
+            </form>
+          </div>
         </DialogContent>
       </Dialog>
     </div>
