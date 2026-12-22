@@ -5,3 +5,4 @@
 - Nuclear motifs are static decorative schematics with aria-hidden and a dedicated semantic accent token; this preserves blueprint styling without adding distracting motion.
 - Public page mastheads use `NuclearPageHero` with woven decoration; the retired `NuclearCloud` export renders nothing to keep existing detail consumers compatible without mushroom imagery.
 - GitHub language stats are a remote image with an accessible error fallback and repository link; this avoids treating repository language distribution as proficiency.
+- Resolve basket asset pointers through `src/assets/basket-url.ts` on the published Lovable host because the externally hosted custom domain does not serve Lovable's relative asset proxy.

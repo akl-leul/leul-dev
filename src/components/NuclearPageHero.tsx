@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils';
 import Tilet from '@/components/Tilet';
-import basket from '@/assets/basket.png.asset.json';
+import { basketUrl } from '@/assets/basket-url';
 
 export type NuclearPageVariant = 'about' | 'achievements' | 'blog' | 'skills' | 'projects' | 'contact' | 'notfound' | 'auth';
 
@@ -36,7 +36,7 @@ const NuclearPageHero = ({ variant, spec, title, description, className }: Nucle
           </div>
         </div>
         <div className="woven-page-diagram relative">
-          <img src={basket.url} alt="" width={512} height={512} className="woven-page-basket woven-page-basket-only" />
+          <img src={basketUrl} alt="" width={512} height={512} className="woven-page-basket woven-page-basket-only" />
         </div>
       </div>
     </div>

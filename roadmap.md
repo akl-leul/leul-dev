@@ -1,4 +1,8 @@
 # Requested updates
+- [x] Improve the hero portrait presentation without adding a basket or changing content.
+- [x] Fix basket URLs for the externally hosted custom domain.
+- [x] Verify portrait and basket loading in the browser, including corrected URL inside leul.tech.
+- [ ] Deploy updated code to the external host serving leul.tech; waits on owner deployment.
 - [x] Remove the developer-credit footer banner.
 - [x] Restore a large portrait with a compact numbered services list.
 - [x] Check desktop/mobile presentation with confirmed full portrait and short service names.
