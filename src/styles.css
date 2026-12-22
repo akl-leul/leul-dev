@@ -824,3 +824,37 @@ All colors MUST be HSL.
   .dev-chip { font-size: 12px; }
   .woven-basket-image { inset: 20px 0 12px; }
 }
+
+/* A short introduction with actual work visible at first glance. */
+.woven-hero-simple .woven-hero-inner { min-height: 0; padding: 44px 48px; gap: 48px; grid-template-columns: 1fr 1.05fr; }
+.woven-hero-simple .woven-intro h1 { font-size: clamp(42px, 5.2vw, 72px); margin: 22px 0 18px; }
+.work-first-identity { display: flex; align-items: center; gap: 12px; }
+.work-first-identity img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: top; border: 1px solid var(--woven-line); background: var(--woven-panel); }
+.work-first-identity p { font-size: 13px; font-weight: 600; }
+.work-first-identity span { display: block; font-size: 10px; font-weight: 400; color: var(--woven-muted); margin-top: 3px; }
+.woven-hero-simple .woven-summary { max-width: 360px; }
+.woven-hero-simple .woven-actions { margin: 24px 0; }
+.woven-hero-simple .woven-stats { padding-top: 18px; }
+.woven-hero-simple .woven-stats > div { display: flex; flex-direction: column-reverse; }
+.woven-hero-simple .woven-stats dd { font-size: 28px; }
+.work-first-preview { min-width: 0; border: 1px solid var(--woven-line); border-radius: 14px; overflow: hidden; background: var(--woven-panel); }
+.work-first-preview-label { display: flex; justify-content: space-between; align-items: center; padding: 13px 18px; color: var(--woven-muted); font: 9px 'IBM Plex Mono', monospace; letter-spacing: .12em; }
+.work-first-preview-image { display: grid; place-items: center; aspect-ratio: 1.6; background: var(--woven-ink); color: var(--woven-gold); }
+.work-first-preview-image img { width: 100%; height: 100%; object-fit: cover; }
+.work-first-preview-title { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 18px; font-size: 14px; font-weight: 500; }
+.work-first-preview-title svg { flex-shrink: 0; color: var(--woven-gold); }
+.work-first-preview-title:hover { text-decoration: underline; text-underline-offset: 4px; }
+.woven-landing .woven-work { border-top: 0; padding-top: 48px; }
+.woven-landing .woven-journal { padding-block: 40px; }
+.woven-page-diagram:has(.woven-page-basket-only) { min-height: 260px; }
+.woven-page-basket-only { opacity: .85; width: 260px; }
+@media (max-width: 1050px) { .woven-hero-simple .woven-hero-inner { padding: 32px; gap: 28px; } .woven-hero-simple .woven-intro h1 { font-size: 45px; } }
+@media (max-width: 767px) {
+  .woven-hero-simple .woven-hero-inner { grid-template-columns: 1fr; padding: 25px 22px; gap: 24px; }
+  .woven-hero-simple .woven-intro h1 { font-size: 44px; margin-block: 18px 14px; }
+  .woven-hero-simple .woven-stats { gap: 30px; }
+  .work-first-preview-image { aspect-ratio: 1.8; }
+  .work-first-preview-title { padding: 13px 16px; font-size: 12px; }
+  .woven-page-diagram:has(.woven-page-basket-only) { min-height: 180px; }
+  .woven-page-basket-only { width: 180px; }
+}

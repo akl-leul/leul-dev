@@ -1,4 +1,7 @@
 # Requested updates
+- [x] Remove mushroom-cloud illustrations throughout public pages.
+- [x] Simplify Home into a concise work-first introduction without services.
+- [x] Verify project links and desktop/mobile presentation.
 - [x] Apply the exact supplied stitch borders and dark-clay palette to all public pages.
 - [x] Match the supplied developer credit banner, including the original uploaded basket image.
 - [x] Verify public pages, detail pages and mobile navigation.
