@@ -7,6 +7,7 @@ import { format } from 'date-fns';
 import { SITE_OWNER_ID } from '@/config/owner';
 import CountUp from '@/components/CountUp';
 import Tilet from '@/components/Tilet';
+import { basketUrl } from '@/assets/basket-url';
 
 interface Project {
   id: string;
@@ -94,6 +95,7 @@ const Home = () => {
   return (
     <div className="woven-landing">
       <section className="woven-hero woven-hero-simple" aria-labelledby="hero-heading">
+        <img src={basketUrl} width="512" height="512" fetchPriority="high" alt="" aria-hidden="true" className="hero-basket-background" data-testid="hero-basket-background" />
         <Tilet />
         <div className="woven-hero-inner">
           <div className="woven-intro">

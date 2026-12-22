@@ -830,8 +830,6 @@ All colors MUST be HSL.
 .hero-services li { display: flex; align-items: baseline; gap: 13px; font-size: 14px; color: var(--woven-cream); }
 .hero-services li > span { font: 11px 'IBM Plex Mono', monospace; color: var(--woven-gold); min-width: 20px; }
 .hero-person-portrait { position: relative; isolation: isolate; min-width: 0; height: 440px; display: flex; align-items: end; justify-content: center; }
-.hero-person-portrait::before { content: ''; position: absolute; inset: 22px 12% 0; border-radius: 160px 160px 20px 20px; border: 1px solid color-mix(in oklab, var(--woven-gold) 35%, var(--woven-line)); background: radial-gradient(ellipse at 50% 25%, color-mix(in oklab, var(--woven-gold) 11%, var(--woven-panel)), var(--woven-panel) 70%); z-index: -1; }
-.hero-person-portrait::after { content: ''; position: absolute; bottom: 0; left: 18%; right: 18%; height: 1px; background: linear-gradient(90deg, transparent, var(--woven-gold), transparent); }
 .hero-person-portrait img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; filter: grayscale(1) contrast(1.04) drop-shadow(0 14px 18px color-mix(in oklab, var(--woven-ink) 65%, transparent)); mask-image: linear-gradient(to bottom, black 0 89%, transparent 100%); }
 @media (max-width: 1050px) { .hero-person-portrait { height: 385px; } }
 @media (max-width: 767px) { .hero-person-portrait { height: 280px; max-width: 300px; width: 100%; margin-inline: auto; } .hero-person-portrait::before { inset-inline: 10%; } .hero-services li { font-size: 12px; } .hero-services { gap: 8px; margin-block: 18px; } }
@@ -866,4 +864,22 @@ All colors MUST be HSL.
   .work-first-preview-title { padding: 13px 16px; font-size: 12px; }
   .woven-page-diagram:has(.woven-page-basket-only) { min-height: 180px; }
   .woven-page-basket-only { width: 180px; }
+}
+
+/* Shared public-page gutters; the private dashboard is outside woven-home. */
+.woven-home { --page-gutter: clamp(24px, 5.625vw, 96px); }
+.woven-home > div > main { padding-inline: var(--page-gutter); }
+.woven-home > div > header { padding-inline: var(--page-gutter); }
+.woven-home .woven-landing { padding-inline: 0; }
+.woven-home .nuclear-page-hero { margin-inline: 0; }
+.woven-home footer { width: calc(100% - 2 * var(--page-gutter)); }
+
+/* The original basket replaces the portrait arch and hero backdrop. */
+.woven-hero-simple { isolation: isolate; background: none; }
+.hero-basket-background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: right center; opacity: .6; z-index: -2; pointer-events: none; }
+.woven-hero-simple::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--woven-ink) 0%, color-mix(in oklab, var(--woven-ink) 94%, transparent) 38%, color-mix(in oklab, var(--woven-ink) 15%, transparent) 100%); z-index: -1; pointer-events: none; }
+.woven-hero-simple > .tilet { position: relative; }
+@media (max-width: 767px) {
+  .hero-basket-background { object-position: center bottom; }
+  .woven-hero-simple::before { background: linear-gradient(180deg, var(--woven-ink) 0%, color-mix(in oklab, var(--woven-ink) 96%, transparent) 45%, color-mix(in oklab, var(--woven-ink) 12%, transparent) 100%); }
 }

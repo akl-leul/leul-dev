@@ -1,4 +1,7 @@
 # Requested updates
+- [x] Increase consistent side margins throughout public pages.
+- [x] Replace the hero background with the basket and remove the portrait arch.
+- [x] Verify basket loading and page margins on desktop, tablet and mobile.
 - [x] Improve the hero portrait presentation without adding a basket or changing content.
 - [x] Fix basket URLs for the externally hosted custom domain.
 - [x] Verify portrait and basket loading in the browser, including corrected URL inside leul.tech.
