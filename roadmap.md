@@ -1,4 +1,7 @@
 # Requested updates
+- [x] Remove the developer-credit footer banner.
+- [x] Restore a large portrait with a compact numbered services list.
+- [x] Check desktop/mobile presentation with confirmed full portrait and short service names.
 - [x] Remove mushroom-cloud illustrations throughout public pages.
 - [x] Simplify Home into a concise work-first introduction without services.
 - [x] Verify project links and desktop/mobile presentation.

@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button';
 import { useReducedMotion } from 'framer-motion';
 import { FaXTwitter } from "react-icons/fa6";
 import { supabase } from '@/integrations/supabase/client';
-import DeveloperBanner from '@/components/DeveloperBanner';
 
 interface NavigationItem {
   id: string;
@@ -164,7 +163,6 @@ const Footer = () => {
           </div>
         </div>
       </div>
-      <DeveloperBanner />
     </footer>
   );
 };

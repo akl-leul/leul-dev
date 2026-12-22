@@ -97,9 +97,13 @@ const Home = () => {
         <Tilet />
         <div className="woven-hero-inner">
           <div className="woven-intro">
-            <div className="work-first-identity"><img src="/leul-portrait.png" width="48" height="48" alt="Leul Ayfokru" /><p>{homeContent?.name || 'Leul Ayfokru'}<span>Software developer · Nuclear engineering student</span></p></div>
+            <div className="work-first-identity"><p>{homeContent?.name || 'Leul Ayfokru'}<span>Software developer · Nuclear engineering student</span></p></div>
             <h1 id="hero-heading">Your idea.<br /><em>Built to work.</em></h1>
-            <p className="woven-summary">Web apps, Telegram bots, and mobile apps — from first idea to launch.</p>
+            <ol className="hero-services" aria-label="Services">
+              <li><span aria-hidden="true">1.</span>Full-stack development</li>
+              <li><span aria-hidden="true">2.</span>Telegram bot development</li>
+              <li><span aria-hidden="true">3.</span>Mobile app development</li>
+            </ol>
             <div className="woven-actions">
               <Link to="/contact" className="woven-button" aria-label="Start a project: contact me">Let’s talk <ArrowUpRight aria-hidden="true" size={18} /></Link>
               <a href="#featured" className="woven-text-link">See my work <ArrowRight aria-hidden="true" size={17} /></a>
@@ -109,14 +113,8 @@ const Home = () => {
               <div><dt>Articles written</dt><dd><CountUp value={counts.posts} /></dd></div>
             </dl>
           </div>
-          <div className="work-first-preview">
-            {loading ? <p role="status" className="woven-loading">Loading selected work…</p> : featuredProjects[0] ? <>
-              <div className="work-first-preview-label"><span>SELECTED BUILD / 01</span><ArrowUpRight size={17} aria-hidden="true" /></div>
-              <Link to={`/projects/${featuredProjects[0].id}`} className="work-first-preview-image" aria-label={`Explore ${featuredProjects[0].title}`}>
-                {featuredProjects[0].image_url ? <img src={featuredProjects[0].image_url} alt={`${featuredProjects[0].title} project preview`} width="800" height="500" fetchPriority="high" /> : <Code2 size={64} aria-hidden="true" />}
-              </Link>
-              <Link to={`/projects/${featuredProjects[0].id}`} className="work-first-preview-title">{featuredProjects[0].title}<ArrowRight size={18} aria-hidden="true" /></Link>
-            </> : <Link to="/projects" className="woven-text-link">Explore my projects <ArrowUpRight size={18} aria-hidden="true" /></Link>}
+          <div className="hero-person-portrait">
+            <img src="/leul-portrait.png" width="600" height="780" fetchPriority="high" alt="Black-and-white portrait of Leul Ayfokru, software developer and nuclear engineering student" />
           </div>
         </div>
       </section>
