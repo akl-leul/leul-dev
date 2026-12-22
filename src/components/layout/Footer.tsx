@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link } from '@/lib/router-compat';
-import { Github, Linkedin, Mail, ArrowUpRight, ArrowUp } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useReducedMotion } from 'framer-motion';
 import { FaXTwitter } from "react-icons/fa6";
 import { supabase } from '@/integrations/supabase/client';
+import DeveloperBanner from '@/components/DeveloperBanner';
 
 interface NavigationItem {
   id: string;
@@ -86,12 +87,6 @@ const Footer = () => {
   return (
     <footer className="border-t border-border relative overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="py-12 md:py-16 border-b border-border">
-          <div className="flex items-center justify-between gap-4 mb-8"><span className="bp-mono text-[10px] text-muted-foreground">NEXT CHAPTER / LET’S CONNECT</span><span aria-hidden="true" className="bp-mono text-[10px] text-muted-foreground">© {currentYear}</span></div>
-          <Button asChild variant="link" className="h-auto p-0 text-4xl sm:text-6xl lg:text-8xl font-light text-foreground whitespace-normal no-underline hover:no-underline text-left justify-start gap-5">
-            <Link to="/contact">Let’s build<br className="sm:hidden" /> something.<ArrowUpRight aria-hidden="true" className="!w-10 !h-10 md:!w-16 md:!h-16 shrink-0" /></Link>
-          </Button>
-        </div>
         <div className="py-10">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {/* Brand Section */}
@@ -169,6 +164,7 @@ const Footer = () => {
           </div>
         </div>
       </div>
+      <DeveloperBanner />
     </footer>
   );
 };

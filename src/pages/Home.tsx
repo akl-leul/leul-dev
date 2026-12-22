@@ -6,6 +6,8 @@ import { ArrowRight, ArrowUpRight, ExternalLink, Github, ChevronDown, Code2, Sen
 import { format } from 'date-fns';
 import { SITE_OWNER_ID } from '@/config/owner';
 import CountUp from '@/components/CountUp';
+import Tilet from '@/components/Tilet';
+import basket from '@/assets/basket.png.asset.json';
 
 interface Project {
   id: string;
@@ -93,7 +95,7 @@ const Home = () => {
   return (
     <div className="woven-landing">
       <section className="woven-hero" aria-labelledby="hero-heading">
-        <div className="woven-band" aria-hidden="true" />
+        <Tilet />
         <div className="woven-hero-inner">
           <div className="woven-intro">
             <p className="woven-eyebrow"><span className="woven-spark" aria-hidden="true">✳</span> CODE WITH INTENT. ENGINEERING WITH CURIOSITY.</p>
@@ -111,7 +113,7 @@ const Home = () => {
             </dl>
           </div>
           <div className="woven-portrait-scene">
-            <div className="woven-basket" aria-hidden="true"><div /></div>
+            <img src={basket.url} alt="" width={512} height={512} className="woven-basket-image" />
             <svg className="woven-orbits" viewBox="0 0 500 540" fill="none" aria-hidden="true">
               <ellipse cx="250" cy="260" rx="230" ry="92" transform="rotate(-35 250 260)" />
               <ellipse cx="250" cy="260" rx="230" ry="92" transform="rotate(35 250 260)" />
@@ -154,7 +156,7 @@ const Home = () => {
         <div className="woven-section-head"><div><p className="woven-eyebrow">03 / NOTES FROM THE JOURNEY</p><h2 id="journal-heading">Learning out <em>loud.</em></h2></div><Link to="/blog" className="woven-text-link">Read all posts <ArrowUpRight size={18} aria-hidden="true" /></Link></div>
         {loading ? <p role="status" className="woven-loading">Gathering my latest articles…</p> : <div className="woven-post-grid">{latestPosts.map(post => <article key={post.id} className="woven-post-card"><div className="woven-post-meta"><span>{format(new Date(post.created_at), 'MMM dd, yyyy')}</span><span>{post.read_time} min read</span></div><h3><Link to={`/blog/${post.slug}`}>{post.title}</Link></h3>{post.excerpt && <p>{post.excerpt}</p>}<Link to={`/blog/${post.slug}`} className="woven-text-link" aria-label={`Read ${post.title}`}>Read the story <ArrowUpRight size={16} aria-hidden="true" /></Link></article>)}</div>}
       </section>
-      <div className="woven-band woven-closing-band" aria-hidden="true" />
+      <Tilet className="woven-closing-band" />
     </div>
   );
 };

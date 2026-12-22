@@ -1,4 +1,7 @@
 # Requested updates
+- [x] Apply the exact supplied stitch borders and dark-clay palette to all public pages.
+- [x] Match the supplied developer credit banner, including the original uploaded basket image.
+- [x] Verify public pages, detail pages and mobile navigation.
 - [x] Page-specific titles, descriptions, images, and leul.tech URLs.
 - [x] Approved: upgrade to TanStack Start for crawler-visible page-specific previews.
 - [x] Animated totals from zero with reduced-motion support.

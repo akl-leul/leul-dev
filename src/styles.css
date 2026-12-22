@@ -578,38 +578,38 @@ All colors MUST be HSL.
     }
 }
 
-/* Home-only woven × nuclear direction. Other public pages keep their blueprint. */
+/* Supplied dark-clay woven design, scoped to the shared public layout. */
 .woven-home {
-  --woven-ink: oklch(0.19 0.025 48);
-  --woven-panel: oklch(0.23 0.025 48);
-  --woven-cream: oklch(0.93 0.035 84);
-  --woven-muted: oklch(0.73 0.035 76);
-  --woven-rust: oklch(0.51 0.145 31);
-  --woven-gold: oklch(0.74 0.11 78);
-  --woven-line: oklch(0.39 0.035 59);
-  --background: 25 24% 8%; --foreground: 42 56% 91%;
+  --woven-ink: #1c110b;
+  --woven-panel: #241810;
+  --woven-cream: #f4ead6;
+  --woven-muted: #cdb47c;
+  --woven-rust: #a82a1f;
+  --woven-gold: #e3b764;
+  --woven-line: #594332;
+  --background: 25 44% 8%; --foreground: 40 58% 90%;
   --card: 25 23% 12%; --card-foreground: 42 56% 91%;
-  --primary: 8 66% 47%; --primary-foreground: 42 56% 95%;
+  --primary: 5 69% 39%; --primary-foreground: 40 58% 95%;
   --muted: 25 18% 16%; --muted-foreground: 36 20% 66%;
   --border: 30 20% 25%; --secondary: 25 18% 16%; --secondary-foreground: 42 56% 91%;
   --accent: 25 18% 20%; --accent-foreground: 42 56% 91%; --ring: 39 60% 56%;
   --nuclear: var(--woven-gold);
   background: var(--woven-ink); color: var(--woven-cream);
-  background-image: repeating-linear-gradient(0deg, transparent 0 3px, color-mix(in oklab, var(--woven-gold) 2%, transparent) 3px 4px);
+  background-image: repeating-linear-gradient(0deg, transparent 0 5px, rgba(122,80,30,.07) 5px 6px);
 }
 .woven-home h1, .woven-home h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
 .woven-home h3, .woven-home h4 { font-family: 'Space Grotesk', sans-serif; }
-.woven-home header { padding: 18px 30px 0; }
-.woven-home header > div { max-width: 1320px; margin-top: 0; padding: 0; }
-.woven-home header > div > div { height: 64px; border: 1px solid var(--woven-line); border-radius: 14px; background: color-mix(in oklab, var(--woven-ink) 92%, transparent); }
-.woven-home header nav ul { gap: 0; }
-.woven-home header nav a { padding-inline: 10px; }
-.woven-home header nav a span span:first-child { display: none; }
-.woven-home header nav a span span:last-child { font-family: 'Space Grotesk', sans-serif; text-transform: none; letter-spacing: 0; font-size: 12px; }
-.woven-home header nav a > span.absolute { background: var(--woven-rust); }
-.woven-home header nav a[aria-current=page] > span.relative { color: var(--woven-cream); }
-.woven-home header > div > div > a > span:first-child { border-radius: 50%; border-color: var(--woven-gold); color: var(--woven-gold); }
-.woven-home header > div > div > a > span:last-child { letter-spacing: .08em; font-size: 12px; }
+.woven-home > div > header { padding: 18px 30px 0; }
+.woven-home > div > header > div { max-width: 1320px; margin-top: 0; padding: 0; }
+.woven-home > div > header > div > div { height: 64px; border: 1px solid var(--woven-line); border-radius: 14px; background: color-mix(in oklab, var(--woven-ink) 92%, transparent); }
+.woven-home > div > header nav ul { gap: 0; }
+.woven-home > div > header nav a { padding-inline: 10px; }
+.woven-home > div > header nav a span span:first-child { display: none; }
+.woven-home > div > header nav a span span:last-child { font-family: 'Space Grotesk', sans-serif; text-transform: none; letter-spacing: 0; font-size: 12px; }
+.woven-home > div > header nav a > span.absolute { background: var(--woven-rust); }
+.woven-home > div > header nav a[aria-current=page] > span.relative { color: var(--woven-cream); }
+.woven-home > div > header > div > div > a > span:first-child { border-radius: 50%; border-color: var(--woven-gold); color: var(--woven-gold); }
+.woven-home > div > header > div > div > a > span:last-child { letter-spacing: .08em; font-size: 12px; }
 .woven-landing { max-width: 1440px; margin: auto; padding: 106px 30px 0; }
 .woven-band {
   height: 27px; border-block: 3px solid var(--woven-gold);
@@ -694,9 +694,6 @@ All colors MUST be HSL.
 .woven-loading { color: var(--woven-muted); font-size: 13px; padding: 40px 0; }
 .woven-home footer { max-width: 1380px; width: calc(100% - 60px); margin: 0 auto 25px; border: 1px solid var(--woven-line); border-top: 0; border-radius: 0 0 24px 24px; background: var(--woven-panel); }
 .woven-home footer .container { max-width: 1260px; }
-.woven-home footer > div > div:first-child { padding-block: 45px; }
-.woven-home footer > div > div:first-child a { font-family: Georgia,serif; font-size: clamp(38px,5vw,70px); color: var(--woven-cream); }
-.woven-home footer > div > div:first-child a svg { color: var(--woven-gold); }
 .woven-home footer button, .woven-home footer a[data-slot=button] { border-radius: 99px; }
 @media (min-width: 1000px) and (max-height: 820px) {
   .woven-hero-inner { padding-block: 28px; }
@@ -712,12 +709,12 @@ All colors MUST be HSL.
   .woven-service-card { padding: 22px; }
   .woven-section { padding-inline: 8px; }
   .woven-story { margin-inline: 8px; padding: 35px; gap: 30px; }
-  .woven-home header nav a { padding-inline: 7px; }
+  .woven-home > div > header nav a { padding-inline: 7px; }
 }
 @media (max-width: 767px) {
-  .woven-home header { padding: 12px 16px 0; }
-  .woven-home header > div > div { height: 57px; border-radius: 12px; }
-  .woven-home header #mobile-menu { top: 82px; background-color: var(--woven-ink) !important; }
+  .woven-home > div > header { padding: 12px 16px 0; }
+  .woven-home > div > header > div > div { height: 57px; border-radius: 12px; }
+  .woven-home > div > header #mobile-menu { top: 82px; background-color: var(--woven-ink) !important; }
   .woven-landing { padding: 85px 16px 0; }
   .woven-band { height: 20px; background-size: auto,16px 16px; }
   .woven-hero { border-radius: 18px; }
@@ -749,7 +746,6 @@ All colors MUST be HSL.
   .woven-story h2 { font-size: 29px; }
   .woven-home footer { width: calc(100% - 32px); }
   .woven-home footer .container { padding-inline: 24px; }
-  .woven-home footer > div > div:first-child a { font-size: 36px; }
 }
 
 @media (min-width: 768px) and (max-width: 999px) and (max-height: 850px) {
@@ -759,4 +755,72 @@ All colors MUST be HSL.
   .woven-summary { font-size: 12px; }
   .woven-actions { margin-block: 20px; gap: 18px; }
   .woven-stats { padding-top: 18px; }
+}
+
+/* Exact tilet colors and developer-banner treatment from the supplied files. */
+.woven-home {
+  --dev-bg: #1c110b; --dev-ink: #f4ead6; --dev-accent: #e3b764;
+  --dev-red: #a82a1f; --dev-hover: rgba(227,183,100,.14);
+  --tilet-red: #8c1d15; --tilet-cream: #cdb47c; --tilet-gold: #a98a45;
+  --tilet-white: #f4ead6; --tilet-gap: #4c0f0a;
+  --popover: 25 38% 12%; --popover-foreground: 40 58% 90%;
+  --radius: .875rem;
+}
+.tilet-border { display: block; flex-shrink: 0; height: 30px; }
+.tilet-red { fill: var(--tilet-red); }
+.tilet-cream { fill: var(--tilet-cream); }
+.tilet-gold { fill: var(--tilet-gold); }
+.tilet-white { fill: var(--tilet-white); }
+.tilet-gap { fill: var(--tilet-gap); }
+.dev-banner {
+  background: var(--dev-bg) repeating-linear-gradient(0deg, transparent 0 5px, rgba(122,80,30,.07) 5px 6px);
+  color: var(--dev-ink);
+}
+.dev-credit { position: relative; overflow: hidden; padding: 28px 16px; text-align: center; }
+.dev-credit-caption { font-size: 14px; font-weight: 500; color: var(--dev-accent); }
+.dev-credit-name { margin-bottom: 16px; font-size: 30px; font-weight: 700; line-height: 1.375; font-family: 'Space Grotesk', sans-serif; }
+.dev-credit-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.dev-chip { display: inline-block; border: 1px solid var(--dev-red); border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 500; }
+.dev-chip:hover { background: var(--dev-hover); }
+.dev-chip-primary { background: var(--dev-red); color: white; font-weight: 600; }
+.dev-chip-primary:hover { background: var(--dev-red); filter: brightness(1.1); }
+.dev-chip-email { overflow-wrap: anywhere; }
+.dev-basket { position: absolute; top: 50%; translate: 0 -50%; pointer-events: none; filter: brightness(.82); width: 170px; height: 170px; }
+.dev-basket-left { left: -24px; }
+.dev-basket-right { right: -24px; }
+.dev-basket-mobile { display: none; }
+.woven-basket-image { position: absolute; inset: 42px 0 20px; width: 100%; height: auto; max-width: 420px; aspect-ratio: 1; margin: auto; opacity: .85; object-fit: contain; }
+.woven-page-basket { position: absolute; width: 85%; height: 100%; inset: 0; object-fit: contain; margin: auto; opacity: .24; }
+.woven-home footer { background: var(--woven-ink); border-top: 1px solid var(--woven-line); overflow: hidden; }
+.woven-home .nuclear-page-hero { margin: 106px 30px 48px; border: 1px solid var(--woven-line); border-radius: 24px; background: var(--woven-ink); }
+.woven-home .nuclear-page-hero::before { display: none; }
+.woven-home .nuclear-page-hero .grid { padding-top: 32px; padding-bottom: 32px; }
+.woven-home .nuclear-cloud { border-radius: 50%; opacity: .65; }
+.woven-home .nuclear-hazard { background: repeating-linear-gradient(45deg, var(--tilet-red) 0 4px, var(--tilet-cream) 4px 6px, var(--tilet-gap) 6px 10px); }
+.woven-home .bp-card, .woven-home .detail-panel {
+  clip-path: none; border-radius: 16px; border: 1px solid var(--woven-line);
+  background: var(--woven-panel); box-shadow: none;
+}
+.woven-home .bp-card::before { height: 4px; background: repeating-linear-gradient(90deg, var(--tilet-red) 0 9px, var(--tilet-cream) 9px 12px, var(--tilet-gap) 12px 18px); }
+.woven-home .bp-card::after { display: none; }
+.woven-home .bp-card-nuclear h3 { color: var(--woven-cream) !important; }
+.woven-home :is(input, textarea) { border-radius: 10px; }
+.woven-home :is(input, textarea):focus-visible { --ring: 39 60% 56%; }
+.woven-home .detail-navigation { padding-top: 18px; }
+.woven-home .detail-masthead { border-bottom: 1px solid var(--woven-line); margin-bottom: 32px; }
+.woven-home .detail-title { font-family: Georgia, serif; font-weight: 400; }
+.woven-home .detail-panel-label { color: var(--woven-gold); }
+.woven-home .nuclear-detail-cloud { opacity: .07; }
+@media (min-width: 1024px) { .dev-credit { padding-inline: 160px; } }
+@media (max-width: 1023px) {
+  .dev-basket { display: none; }
+  .dev-basket-mobile { display: block; width: 88px; height: 88px; margin: 0 auto 12px; filter: brightness(.82); }
+}
+@media (max-width: 767px) {
+  .woven-home .nuclear-page-hero { margin: 85px 16px 32px; border-radius: 18px; }
+  .woven-home .nuclear-page-hero .grid { padding-top: 22px; padding-bottom: 22px; }
+  .woven-home .nuclear-page-hero .nuclear-cloud { max-width: 340px; }
+  .dev-credit-name { font-size: 26px; }
+  .dev-chip { font-size: 12px; }
+  .woven-basket-image { inset: 20px 0 12px; }
 }

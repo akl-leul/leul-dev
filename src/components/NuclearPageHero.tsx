@@ -1,4 +1,6 @@
 import { cn } from '@/lib/utils';
+import Tilet from '@/components/Tilet';
+import basket from '@/assets/basket.png.asset.json';
 
 export type NuclearPageVariant = 'about' | 'achievements' | 'blog' | 'skills' | 'projects' | 'contact' | 'notfound' | 'auth';
 
@@ -104,6 +106,7 @@ interface NuclearPageHeroProps {
 
 const NuclearPageHero = ({ variant, spec, title, description, className }: NuclearPageHeroProps) => (
   <header className={cn('nuclear-page-hero relative mb-12 overflow-hidden border-b border-border', `nuclear-page-hero--${variant}`, className)}>
+    <Tilet />
     <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div className="grid min-h-[390px] items-center gap-4 pb-10 pt-24 md:grid-cols-[minmax(0,1.05fr)_minmax(340px,0.95fr)] md:gap-8 md:pb-8 md:pt-28">
         <div className="relative z-10 py-5">
@@ -121,10 +124,13 @@ const NuclearPageHero = ({ variant, spec, title, description, className }: Nucle
             <span>Software developer</span>
           </div>
         </div>
-        <NuclearCloud variant={variant} className="mx-auto w-full max-w-[520px] md:max-w-none" />
+        <div className="woven-page-diagram relative">
+          <img src={basket.url} alt="" width={512} height={512} className="woven-page-basket" />
+          <NuclearCloud variant={variant} className="relative mx-auto w-full max-w-[520px] md:max-w-none" />
+        </div>
       </div>
     </div>
-    <div className="nuclear-hazard h-1.5 w-full" aria-hidden="true" />
+    <Tilet />
   </header>
 );
 
