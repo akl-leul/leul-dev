@@ -1,22 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link } from '@/lib/router-compat';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
 import { usePageView } from '@/hooks/usePageView';
-import {
-  ArrowRight,
-  ExternalLink,
-  Github,
-  Calendar,
-  Clock,
-  ChevronDown 
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ExternalLink, Github, ChevronDown, Code2, Send, Smartphone } from 'lucide-react';
 import { format } from 'date-fns';
-import { motion, Variants, useReducedMotion } from 'framer-motion';
 import { SITE_OWNER_ID } from '@/config/owner';
-import HeroPortrait3D from '@/components/HeroPortrait3D';
 import CountUp from '@/components/CountUp';
 
 interface Project {
@@ -52,19 +40,12 @@ interface HomeContent {
   accent_color: string | null;
 }
 
-const pageVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -20 },
-};
-
 const Home = () => {
   usePageView('Home');
   const [featuredProjects, setFeaturedProjects] = useState<Project[]>([]);
   const [latestPosts, setLatestPosts] = useState<Post[]>([]);
   const [homeContent, setHomeContent] = useState<HomeContent | null>(null);
   const [loading, setLoading] = useState(true);
-  const reduceMotion = useReducedMotion();
   const [counts, setCounts] = useState({ projects: 0, posts: 0 });
 
   useEffect(() => {
@@ -110,254 +91,71 @@ const Home = () => {
   }, []);
 
   return (
-    <motion.main
-      initial={reduceMotion ? false : "hidden"}
-      animate="visible"
-      exit="exit"
-      variants={pageVariants}
-      transition={{ duration: 0.6 }}
-      className="space-y-0"
-    >
-      {/* Hero Section — fits exactly one viewport */}
-      <section
-        className="bp-hero relative flex items-center overflow-hidden"
-        aria-labelledby="hero-heading"
-      >
-        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_72%_45%,hsl(var(--primary)/0.22),transparent_55%)]" />
-
-        <div aria-hidden="true" className="absolute bottom-0 inset-x-0 h-1.5 bg-[repeating-linear-gradient(135deg,var(--nuclear)_0px,var(--nuclear)_12px,transparent_12px,transparent_24px)]" />
-
-        {/* Vertical side rail */}
-        <div aria-hidden="true" className="hidden md:flex absolute left-6 lg:left-10 top-24 bottom-8 flex-col items-center gap-4 z-10">
-          <span className="bp-mono text-[10px] tracking-[0.3em] text-muted-foreground [writing-mode:vertical-rl] rotate-180">FULL-STACK DEVELOPER</span>
-          <span className="flex-1 w-px bg-border" />
-          <span className="bp-mono text-[10px] tracking-[0.3em] text-muted-foreground [writing-mode:vertical-rl] rotate-180">{new Date().getFullYear()}</span>
-        </div>
-
-        <div className="relative w-full max-w-7xl mx-auto px-6 pt-36 sm:pt-64 md:pt-36 md:pl-24 lg:pl-28 pb-6 z-10">
-          <div className="grid md:grid-cols-[1.05fr_1fr] gap-6 md:gap-8 items-center">
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.2, duration: 0.7 }}
-              className="flex flex-col gap-4 md:gap-6 min-w-0"
-            >
-              <dl className="flex gap-8 md:gap-10" aria-label="Quick stats">
-                {[{ value: counts.projects, label: 'Projects built' }, { value: counts.posts, label: 'Articles written' }].map(({ value, label }) => (
-                  <div key={label} className="flex flex-col-reverse min-w-0">
-                    <dt className="bp-mono text-[10px] tracking-widest text-muted-foreground mt-1 uppercase">{label}</dt>
-                    <dd className="text-3xl md:text-4xl font-light text-foreground leading-none"><CountUp value={value} /></dd>
-                  </div>
-                ))}
-              </dl>
-
-              <div>
-                <p className="bp-mono mb-3 flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-wider text-nuclear"><span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-nuclear" />Nuclear engineering student / Software developer</p>
-                <h1 id="hero-heading" className="text-[clamp(3rem,min(13vw,17vh),10rem)] font-light leading-[0.85] tracking-tight text-foreground">
-                  Hello<span aria-hidden="true" className="text-nuclear">.</span>
-                </h1>
-                <p className="mt-4 md:mt-6 text-base md:text-lg text-muted-foreground flex items-center gap-3">
-                  <span aria-hidden="true" className="h-px w-8 bg-primary shrink-0" />
-                  I'm {homeContent?.name || 'Leul Ayfokru'} — studying the atom, building your next digital product.
-                </p>
-                <ul aria-label="Services" className="mt-4 md:mt-5 pl-11 grid gap-2 max-w-md">
-                  {[
-                    { n: '01', t: 'Full-stack web apps', d: 'Fast sites, dashboards & APIs' },
-                    { n: '02', t: 'Telegram bots', d: 'Shops, bookings, payments & automation' },
-                    { n: '03', t: 'Mobile apps', d: 'iOS & Android from one codebase' },
-                  ].map((s) => (
-                    <li key={s.n} className="flex items-baseline gap-3 border-l border-border pl-3">
-                      <span className="bp-mono text-[10px] text-muted-foreground">{s.n}</span>
-                      <span className="text-sm text-foreground font-medium">{s.t}</span>
-                      <span className="text-xs text-muted-foreground hidden sm:inline truncate">— {s.d}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-5 md:mt-6 ml-11 flex flex-wrap items-center gap-6">
-                <Link to="/contact" aria-label="Start a project: contact me" className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary inline-flex items-center gap-2 text-sm uppercase tracking-widest bg-primary text-primary-foreground px-4 py-2 hover:opacity-90 transition-opacity">
-                  Start a project <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                </Link>
-                <Link to="/projects" aria-label="See my works: browse all projects" className=" focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary inline-flex items-center gap-2 text-sm uppercase tracking-widest text-foreground border-b border-primary pb-1 hover:text-primary transition-colors">
-                  See my works <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                </Link>
-                </div>
-              </div>
-
-              <a href="#featured" aria-label="Scroll down to featured projects" className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary hidden md:inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
-                Scroll down <ChevronDown aria-hidden="true" className={reduceMotion ? "h-4 w-4" : "h-4 w-4 animate-bounce"} />
-              </a>
-            </motion.div>
-
-            <HeroPortrait3D />
+    <div className="woven-landing">
+      <section className="woven-hero" aria-labelledby="hero-heading">
+        <div className="woven-band" aria-hidden="true" />
+        <div className="woven-hero-inner">
+          <div className="woven-intro">
+            <p className="woven-eyebrow"><span className="woven-spark" aria-hidden="true">✳</span> CODE WITH INTENT. ENGINEERING WITH CURIOSITY.</p>
+            <h1 id="hero-heading">Rooted in curiosity.<br />Built for <em>possibility.</em></h1>
+            <p className="woven-name">Hello, I’m {homeContent?.name || 'Leul Ayfokru'}.</p>
+            <p className="woven-summary">A software developer and nuclear engineering student. I turn ambitious ideas into thoughtful web apps, Telegram bots, and mobile experiences.</p>
+            <div className="woven-actions">
+              <Link to="/contact" className="woven-button" aria-label="Start a project: contact me">Let’s build something <ArrowUpRight aria-hidden="true" size={18} /></Link>
+              <Link to="/projects" className="woven-text-link" aria-label="See my works: browse all projects">Explore my work <ArrowRight aria-hidden="true" size={17} /></Link>
+            </div>
+            <dl className="woven-stats" aria-label="Quick stats">
+              <div><dt>Projects built</dt><dd><CountUp value={counts.projects} /></dd></div>
+              <div><dt>Articles written</dt><dd><CountUp value={counts.posts} /></dd></div>
+              <div className="woven-stat-note"><span aria-hidden="true">↗</span><p>Two worlds.<br />One curious mind.</p></div>
+            </dl>
           </div>
+          <div className="woven-portrait-scene">
+            <div className="woven-basket" aria-hidden="true"><div /></div>
+            <svg className="woven-orbits" viewBox="0 0 500 540" fill="none" aria-hidden="true">
+              <ellipse cx="250" cy="260" rx="230" ry="92" transform="rotate(-35 250 260)" />
+              <ellipse cx="250" cy="260" rx="230" ry="92" transform="rotate(35 250 260)" />
+              <circle cx="438" cy="140" r="6" className="woven-electron" /><circle cx="77" cy="405" r="5" className="woven-electron" />
+              <path d="M35 80h40M55 60v40M435 445h30M450 430v30" />
+            </svg>
+            <img src="/leul-portrait.png" width="600" height="780" fetchPriority="high" className="woven-portrait" alt="Black-and-white portrait of Leul Ayfokru, software developer and nuclear engineering student" />
+            <span className="woven-figure-label">FIG. 01 / THE HUMAN BEHIND THE CODE</span>
+            <div className="woven-atom-note"><span aria-hidden="true">⚛</span><div>STUDYING THE ATOM.<br /><strong>BUILDING WHAT’S NEXT.</strong></div></div>
+          </div>
+        </div>
+        <div className="woven-hero-bottom"><a href="#services">A little more about what I do <ChevronDown aria-hidden="true" size={16} /></a><span>SOFTWARE × NUCLEAR ENGINEERING</span></div>
+      </section>
+
+      <section id="services" className="woven-section woven-services" aria-labelledby="services-heading">
+        <div className="woven-section-head"><div><p className="woven-eyebrow">01 / FROM IDEA TO REALITY</p><h2 id="services-heading">Good ideas deserve<br /><em>great execution.</em></h2></div><p>I connect the pieces — design, code, and the systems behind them — to make something genuinely useful.</p></div>
+        <div className="woven-service-grid" aria-label="Services">
+          {[
+            { n: '01', title: 'Full-stack development', icon: Code2, desc: 'From a fast, thoughtful interface to the APIs and systems that power it. Websites, dashboards, and web applications built around your needs.', tags: 'WEB APPS / DASHBOARDS / APIs' },
+            { n: '02', title: 'Telegram bot development', icon: Send, desc: 'Give your community or business a helpful companion. Custom bots for shops, bookings, payments, and everyday automation.', tags: 'BOTS / PAYMENTS / AUTOMATION' },
+            { n: '03', title: 'Mobile app development', icon: Smartphone, desc: 'Your idea, right in someone’s pocket. Clear, purposeful mobile experiences for iOS and Android, from one shared codebase.', tags: 'iOS / ANDROID / CROSS-PLATFORM' },
+          ].map(({ n, title, icon: Icon, desc, tags }) => <article className="woven-service-card" key={n}><div className="woven-service-top"><Icon size={27} strokeWidth={1.3} aria-hidden="true" /><span>{n}</span></div><h3>{title}</h3><p>{desc}</p><span className="woven-service-tags">{tags}</span></article>)}
         </div>
       </section>
 
-      {/* Featured Projects Section */}
-      <motion.section
-        id="featured"
-        className="py-20 bg-background"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.3 }}
-        variants={pageVariants}
-        transition={{ duration: 0.6 }}
-      >
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Featured Projects</h2>
-            <p className="text-lg text-muted-foreground">Some of my recent work that I'm proud of</p>
-          </div>
+      <section id="featured" className="woven-section woven-work" aria-labelledby="work-heading">
+        <div className="woven-section-head"><div><p className="woven-eyebrow">02 / SELECTED WORK</p><h2 id="work-heading">Ideas made <em>real.</em></h2></div><Link to="/projects" className="woven-text-link">View all projects <ArrowUpRight size={18} aria-hidden="true" /></Link></div>
+        {loading ? <p role="status" className="woven-loading">Gathering my latest work…</p> : <div className="woven-project-grid">{featuredProjects.map((project, i) => <article className="woven-project-card" key={project.id}>
+          <Link to={`/projects/${project.id}`} className="woven-project-image" aria-label={`Open ${project.title}`}>{project.image_url ? <img src={project.image_url} alt={`${project.title} project screenshot`} width="640" height="400" loading="lazy" /> : <Code2 size={48} aria-hidden="true" />}<span>PROJECT / {String(i + 1).padStart(2, '0')}</span></Link>
+          <div className="woven-project-info"><div className="woven-project-title"><h3><Link to={`/projects/${project.id}`}>{project.title}</Link></h3><ArrowUpRight size={20} aria-hidden="true" /></div><p>{project.description}</p><div className="woven-tech">{project.tech_stack.slice(0, 3).map(tech => <span key={tech}>{tech}</span>)}{project.tech_stack.length > 3 && <span>+{project.tech_stack.length - 3} more</span>}</div><div className="woven-project-links">{project.github_url && <a href={project.github_url} target="_blank" rel="noopener noreferrer"><Github size={14} aria-hidden="true" /> Code</a>}{project.demo_url && <a href={project.demo_url} target="_blank" rel="noopener noreferrer">Live demo <ExternalLink size={14} aria-hidden="true" /></a>}</div></div>
+        </article>)}</div>}
+      </section>
 
-          {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {[1, 2, 3].map((i) => (
-                <Card key={i} className="animate-pulse">
-                  <div className="aspect-video bg-muted rounded-t-lg" />
-                  <CardContent className="p-6">
-                    <div className="h-4 bg-muted rounded w-3/4 mb-2" />
-                    <div className="h-3 bg-muted rounded w-full mb-4" />
-                    <div className="flex gap-2">
-                      <div className="h-6 bg-muted rounded w-16" />
-                      <div className="h-6 bg-muted rounded w-20" />
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {featuredProjects.map((project) => (
-                <div key={project.id}>
-                  <Card className="bp-card bp-card-nuclear overflow-hidden border border-border">
-                    {project.image_url && (
-                      <Link to={`/projects/${project.id}`} aria-label={`Open ${project.title}`} className="block aspect-video overflow-hidden">
-                        <img
-                          src={project.image_url}
-                          alt={`${project.title} project screenshot`}
-                          className="w-full h-full object-cover"
-                          loading="lazy"
-                        />
-                      </Link>
-                    )}
-                    <CardContent className="p-6">
-                      <h3 className="text-xl font-semibold mb-2 text-foreground"><Link to={`/projects/${project.id}`} className="hover:underline underline-offset-4">{project.title}</Link></h3>
-                      <p className="text-muted-foreground mb-4 line-clamp-2">{project.description}</p>
-                      <div className="flex flex-wrap gap-2 mb-4">
-                        {project.tech_stack.slice(0, 3).map((tech) => (
-                          <Badge key={tech} variant="secondary">{tech}</Badge>
-                        ))}
-                        {project.tech_stack.length > 3 && (
-                          <Badge variant="outline">+{project.tech_stack.length - 3} more</Badge>
-                        )}
-                      </div>
-                      <div className="flex gap-2">
-                        {project.github_url && (
-                          <Button size="sm" variant="outline" asChild>
-                            <a href={project.github_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5">
-                              <Github className="h-4 w-4" />
-                              Code
-                            </a>
-                          </Button>
-                        )}
-                        {project.demo_url && (
-                          <Button size="sm" asChild>
-                            <a href={project.demo_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5">
-                              <ExternalLink className="h-4 w-4" />
-                              Live Demo
-                            </a>
-                          </Button>
-                        )}
-                      </div>
-                    </CardContent>
-                  </Card>
-                </div>
-              ))}
-            </div>
-          )}
+      <section className="woven-section woven-story" aria-labelledby="story-heading">
+        <div className="woven-science" aria-hidden="true"><svg viewBox="0 0 300 260" fill="none"><path d="M70 105C26 83 46 48 86 54C96 13 140 24 152 38C184 9 232 38 226 66C271 70 277 110 233 122C205 137 191 131 177 127L179 171L220 204H85L125 171L124 127C103 136 82 125 70 105Z" /><ellipse cx="150" cy="214" rx="117" ry="20" /><ellipse cx="150" cy="214" rx="76" ry="12" /><path d="M34 35v130M24 35h20M24 165h20M255 38v130M245 38h20M245 168h20" strokeDasharray="3 6" /></svg><span>FIG. 02 / A DIFFERENT KIND OF ENERGY</span></div>
+        <div><p className="woven-eyebrow">THE PERSON, NOT JUST THE PORTFOLIO</p><h2 id="story-heading">A curious mind.<br /><em>In more than one field.</em></h2><p>One part of my world is code. The other is nuclear engineering. Both start with the same question: how does this work — and how could it work better?</p><Link to="/about" className="woven-text-link">A little more about me <ArrowUpRight size={18} aria-hidden="true" /></Link></div>
+      </section>
 
-          {!loading && (
-            <div className="text-center mt-14">
-              <Button variant="outline" size="lg" asChild>
-                <Link to="/projects" className="flex items-center justify-center gap-2">
-                  View All Projects
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </Button>
-            </div>
-          )}
-        </div>
-      </motion.section>
-
-      {/* Latest Blog Posts Section */}
-      <motion.section
-        className="py-20 bg-muted/30"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.3 }}
-        variants={pageVariants}
-        transition={{ duration: 0.6 }}
-      >
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Latest Blog Posts</h2>
-            <p className="text-lg text-muted-foreground">
-              Thoughts, tutorials, and insights from my development journey
-            </p>
-          </div>
-
-          {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {[1, 2, 3].map((i) => (
-                <Card key={i} className="animate-pulse">
-                  <CardContent className="p-6">
-                    <div className="h-4 bg-muted rounded w-3/4 mb-2" />
-                    <div className="h-3 bg-muted rounded w-full mb-4" />
-                    <div className="h-3 bg-muted rounded w-2/3" />
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {latestPosts.map((post) => (
-                <article key={post.id}>
-                  <Card className="bp-card bp-card-nuclear h-full border border-border">
-                    <CardHeader>
-                      <div className="flex items-center gap-3 text-sm text-muted-foreground mb-2">
-                        <span className="flex items-center gap-1">
-                          <Calendar className="h-3.5 w-3.5" />
-                          {format(new Date(post.created_at), 'MMM dd, yyyy')}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <Clock className="h-3.5 w-3.5" />
-                          {post.read_time} min read
-                        </span>
-                      </div>
-                      <CardTitle>
-                        <Link to={`/blog/${post.slug}`}>{post.title}</Link>
-                      </CardTitle>
-                      {post.excerpt && <CardDescription className="line-clamp-3">{post.excerpt}</CardDescription>}
-                    </CardHeader>
-                  </Card>
-                </article>
-              ))}
-            </div>
-          )}
-
-          {!loading && (
-            <div className="text-center mt-14">
-              <Button variant="outline" size="lg" asChild>
-                <Link to="/blog" className="flex items-center justify-center gap-2">
-                  Read All Posts
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </Button>
-            </div>
-          )}
-        </div>
-      </motion.section>
-    </motion.main>
+      <section className="woven-section woven-journal" aria-labelledby="journal-heading">
+        <div className="woven-section-head"><div><p className="woven-eyebrow">03 / NOTES FROM THE JOURNEY</p><h2 id="journal-heading">Learning out <em>loud.</em></h2></div><Link to="/blog" className="woven-text-link">Read all posts <ArrowUpRight size={18} aria-hidden="true" /></Link></div>
+        {loading ? <p role="status" className="woven-loading">Gathering my latest articles…</p> : <div className="woven-post-grid">{latestPosts.map(post => <article key={post.id} className="woven-post-card"><div className="woven-post-meta"><span>{format(new Date(post.created_at), 'MMM dd, yyyy')}</span><span>{post.read_time} min read</span></div><h3><Link to={`/blog/${post.slug}`}>{post.title}</Link></h3>{post.excerpt && <p>{post.excerpt}</p>}<Link to={`/blog/${post.slug}`} className="woven-text-link" aria-label={`Read ${post.title}`}>Read the story <ArrowUpRight size={16} aria-hidden="true" /></Link></article>)}</div>}
+      </section>
+      <div className="woven-band woven-closing-band" aria-hidden="true" />
+    </div>
   );
 };
 

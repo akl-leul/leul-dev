@@ -21,3 +21,6 @@
 
 - [x] Refresh blog and project detail layouts; preserve existing actions.
 - [x] Verify detail pages on desktop and mobile and save changes.
+
+- [x] Redesign Home with woven × nuclear styling, preserving services, live content and links.
+- [x] Check desktop/mobile layouts and navigation; leave other pages unchanged.
