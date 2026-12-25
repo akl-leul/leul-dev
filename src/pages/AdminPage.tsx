@@ -169,8 +169,8 @@ const AdminPage = () => {
 
   if (loading || checkingAdmin) {
     return (
-      <div className="flex items-center justify-center h-screen">
-        <div className="text-muted-foreground">Loading...</div>
+      <div className="studio-loading flex items-center justify-center h-screen">
+        <div role="status" className="text-muted-foreground">Opening your studio…</div>
       </div>
     );
   }
@@ -183,27 +183,27 @@ const AdminPage = () => {
     switch (selectedSection) {
       case 'analytics':
         return (
-          <div className="p-6">
+          <div className="studio-section">
             <AnalyticsDashboard analytics={analytics} />
           </div>
         );
       case 'home':
         return (
-          <div className="p-6">
+          <div className="studio-section">
             <h1 className="text-3xl font-bold mb-6">Home Content</h1>
             <HomeContentEditor content={homeContent} onUpdate={loadHomeContent} />
           </div>
         );
       case 'about':
         return (
-          <div className="p-6">
+          <div className="studio-section">
             <h1 className="text-3xl font-bold mb-6">About Content</h1>
             <AboutContentEditor profile={aboutContent} onUpdate={loadAboutContent} />
           </div>
         );
       case 'contact':
         return (
-          <div className="p-6">
+          <div className="studio-section">
             <h1 className="text-3xl font-bold mb-6">Contact Content</h1>
             <ContactContentEditor
               contactInfo={contactContent}
@@ -230,31 +230,31 @@ const AdminPage = () => {
         );
       case 'projects':
         return (
-          <div className="p-6">
+          <div className="studio-section">
             <ProjectsManager />
           </div>
         );
       case 'posts':
         return (
-          <div className="p-6">
+          <div className="studio-section">
             <BlogPostsManager />
           </div>
         );
       case 'skills':
         return (
-          <div className="p-6">
+          <div className="studio-section">
             <SkillsManager />
           </div>
         );
       case 'experiences':
         return (
-          <div className="p-6">
+          <div className="studio-section">
             <ExperiencesManager />
           </div>
         );
       case 'achievements':
         return (
-          <div className="p-6">
+          <div className="studio-section">
             <AchievementsManager />
           </div>
         );
@@ -262,55 +262,55 @@ const AdminPage = () => {
         return <WordPressPageEditor />;
       case 'navigation':
         return (
-          <div className="p-6">
+          <div className="studio-section">
             <NavigationManager />
           </div>
         );
       case 'contacts':
         return (
-          <div className="p-6">
+          <div className="studio-section">
             <MessagesManager />
           </div>
         );
       case 'form-submissions':
         return (
-          <div className="p-6">
+          <div className="studio-section">
             <FormSubmissionsManager />
           </div>
         );
       case 'comments':
         return (
-          <div className="p-6">
+          <div className="studio-section">
             <CommentsManager />
           </div>
         );
       case 'feedback':
         return (
-          <div className="p-6">
+          <div className="studio-section">
             <AdminFeedbackManager />
           </div>
         );
       case 'settings':
         return (
-          <div className="p-6">
+          <div className="studio-section">
             <SettingsManager onSettingsUpdate={refetchSettings} />
           </div>
         );
       case 'categories':
         return (
-          <div className="p-6">
+          <div className="studio-section">
             <CategoriesManager />
           </div>
         );
       case 'tags':
         return (
-          <div className="p-6">
+          <div className="studio-section">
             <TagsManager />
           </div>
         );
       default:
         return (
-          <div className="p-6">
+          <div className="studio-section">
             <h1 className="text-3xl font-bold mb-4">Welcome to Admin</h1>
             <p className="text-muted-foreground">Select a section from the sidebar</p>
           </div>

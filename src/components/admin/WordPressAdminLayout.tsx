@@ -12,7 +12,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetDescription } from '@/components/ui/sheet';
+import Tilet from '@/components/Tilet';
 import { useTheme } from '@/contexts/ThemeProvider';
 
 import {
@@ -69,6 +70,15 @@ export function WordPressAdminLayout({
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
+
+  useEffect(() => {
+    document.body.classList.add('admin-studio-portals');
+    document.body.dataset.adminTheme = theme;
+    return () => {
+      document.body.classList.remove('admin-studio-portals');
+      delete document.body.dataset.adminTheme;
+    };
+  }, [theme]);
 
   const menuSections = [
     {
@@ -132,186 +142,95 @@ export function WordPressAdminLayout({
     }
   };
 
-  const SidebarContent = () => (
-    <nav className="py-4 space-y-6">
-      {/* Logo/Brand */}
-      <div className="px-4 mb-6">
-        <Link
-          to="/"
-          className="flex items-center gap-2 text-sidebar-foreground hover:text-sidebar-primary transition-colors"
-        >
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[hsl(var(--sidebar-primary))] to-[hsl(280_65%_60%)] flex items-center justify-center">
-            <Sparkles className="h-4 w-4 text-white" />
-          </div>
-          <span className="font-semibold text-lg">Admin</span>
-          <ExternalLink className="h-3 w-3 ml-auto opacity-50" />
-        </Link>
-      </div>
+  const activeItem = menuSections.flatMap(section => section.items).find(item => item.id === activeSection);
+  const activeGroup = menuSections.find(section => section.items.some(item => item.id === activeSection));
 
+  const SidebarContent = () => (
+    <nav aria-label="Dashboard sections" className="studio-navigation">
+      <div className="studio-brand">
+        <span className="studio-eyebrow">LEUL / WORKSPACE</span>
+        <Link to="/" className="studio-brand-link">The studio <ExternalLink className="h-4 w-4" /></Link>
+        <p>A little order. More possibility.</p>
+      </div>
+      <Tilet className="studio-stitch" />
       {menuSections.map((section) => (
-        <div key={section.title} className="space-y-1">
-          <h3 className="px-4 text-[10px] font-medium text-sidebar-foreground/40 uppercase tracking-widest mb-2">
-            {section.title}
-          </h3>
-          <div className="space-y-0.5 px-2">
-            {section.items.map((item) => {
-              const Icon = item.icon;
-              const isActive = activeSection === item.id;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => handleSectionChange(item.id)}
-                  className={cn(
-                    'flex items-center w-full px-3 py-2.5 text-sm rounded-lg transition-all duration-200 group',
-                    isActive
-                      ? 'bg-sidebar-accent text-sidebar-primary font-medium sidebar-active'
-                      : 'text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground'
-                  )}
-                >
-                  <Icon className={cn(
-                    "h-4 w-4 mr-3 transition-colors",
-                    isActive ? "text-sidebar-primary" : "text-sidebar-foreground/50 group-hover:text-sidebar-foreground/70"
-                  )} />
-                  <span>{item.label}</span>
-                  {isActive && (
-                    <ChevronRight className="h-4 w-4 ml-auto text-sidebar-primary" />
-                  )}
-                </button>
-              );
-            })}
-          </div>
+        <div key={section.title} className="studio-nav-group">
+          <h3>{section.title}</h3>
+          {section.items.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeSection === item.id;
+            return (
+              <button type="button" key={item.id} onClick={() => handleSectionChange(item.id)}
+                aria-current={isActive ? 'page' : undefined}
+                className={cn('studio-nav-item', isActive && 'studio-nav-active')}>
+                <Icon className="h-4 w-4 shrink-0" />
+                <span>{item.label}</span>
+                {isActive && <ChevronRight className="h-3.5 w-3.5 ml-auto" />}
+              </button>
+            );
+          })}
         </div>
       ))}
+      <Link to="/" className="studio-site-link"><ExternalLink className="h-4 w-4" /> View website</Link>
     </nav>
   );
 
   return (
-    <div className="h-screen flex flex-col overflow-hidden bg-background mt-16">
-      {/* Top admin bar - sleek and minimal */}
-      <header className="h-16 bg-card/80 backdrop-blur-xl border-b border-border flex items-center justify-between px-4 shrink-0">
-        <div className="flex items-center gap-4">
-          {/* Mobile menu */}
+    <div className="admin-studio" data-theme={theme}>
+      <header className="studio-topbar">
+        <div className="flex items-center gap-3 min-w-0">
           {isMobile ? (
             <Sheet open={mobileSheetOpen} onOpenChange={setMobileSheetOpen}>
               <SheetTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="hover:bg-accent"
-                >
-                  <Menu className="h-5 w-5" />
-                </Button>
+                <Button type="button" variant="ghost" size="icon" aria-label="Open dashboard navigation"><Menu className="h-5 w-5" /></Button>
               </SheetTrigger>
-              <SheetContent side="left" className="w-72 p-0 bg-[hsl(var(--sidebar-background))] border-sidebar-border">
-                <ScrollArea className="h-full">
-                  <SidebarContent />
-                </ScrollArea>
+              <SheetContent side="left" className="studio-mobile-nav w-72 p-0">
+                <SheetTitle className="sr-only">Dashboard navigation</SheetTitle>
+                <SheetDescription className="sr-only">Choose a section to manage your website.</SheetDescription>
+                <ScrollArea className="h-full"><SidebarContent /></ScrollArea>
               </SheetContent>
             </Sheet>
           ) : (
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="hover:bg-accent"
-            >
+            <Button type="button" variant="ghost" size="icon" onClick={() => setSidebarOpen(!sidebarOpen)}
+              aria-label={sidebarOpen ? 'Collapse dashboard navigation' : 'Expand dashboard navigation'} aria-expanded={sidebarOpen}>
               <Menu className="h-5 w-5" />
             </Button>
           )}
-
-          <div className="hidden sm:block">
-            <h1 className="text-lg font-semibold gradient-text">Dashboard</h1>
-          </div>
+          <div className="studio-breadcrumb"><span>Studio</span><ChevronRight className="h-3 w-3" /><strong>{activeItem?.label || 'Dashboard'}</strong></div>
         </div>
-
-        <div className="flex items-center gap-2">
-
-          {/* Theme toggle */}
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            className="text-muted-foreground hover:text-foreground hover:bg-accent"
-          >
-            {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+        <div className="flex items-center gap-2 shrink-0">
+          <Button variant="outline" size="sm" asChild className="studio-view-site"><Link to="/">View website <ExternalLink className="h-3.5 w-3.5 ml-2" /></Link></Button>
+          <Button type="button" variant="ghost" size="icon" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>
+            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </Button>
-
-          {/* User dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button
-                variant="ghost"
-                className="flex items-center gap-3 px-2 hover:bg-accent rounded-xl"
-              >
-                <Avatar className="h-8 w-8 border-2 border-primary/20">
-                  <AvatarImage
-                    src={user?.user_metadata?.avatar_url || user?.user_metadata?.picture || ''}
-                    alt={user?.email || 'User'}
-                  />
-                  <AvatarFallback className="bg-gradient-to-br from-primary to-purple-600 text-white text-xs font-medium">
-                    {getUserInitials()}
-                  </AvatarFallback>
+              <Button type="button" variant="ghost" aria-label="Open account menu" className="studio-account">
+                <Avatar className="h-8 w-8">
+                  <AvatarImage src={user?.user_metadata?.avatar_url || user?.user_metadata?.picture || ''} alt="" />
+                  <AvatarFallback className="bg-primary/15 text-primary text-xs font-medium">{getUserInitials()}</AvatarFallback>
                 </Avatar>
-                <span className="hidden md:inline text-sm font-medium truncate max-w-[120px]">
-                  {user?.email?.split('@')[0]}
-                </span>
+                <span className="hidden md:inline truncate max-w-[120px] text-xs">{user?.email?.split('@')[0]}</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56 p-2">
-              <DropdownMenuLabel className="font-normal">
-                <div className="flex flex-col space-y-1">
-                  <p className="text-sm font-medium">{user?.email?.split('@')[0]}</p>
-                  <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
-                </div>
-              </DropdownMenuLabel>
-              <DropdownMenuSeparator className="my-2" />
-              <DropdownMenuItem
-                onClick={() => handleSectionChange('settings')}
-                className="cursor-pointer rounded-lg"
-              >
-                <User className="h-4 w-4 mr-2" />
-                Profile
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => handleSectionChange('settings')}
-                className="cursor-pointer rounded-lg"
-              >
-                <Settings className="h-4 w-4 mr-2" />
-                Settings
-              </DropdownMenuItem>
-              <DropdownMenuSeparator className="my-2" />
-              <DropdownMenuItem
-                onClick={() => signOut()}
-                className="cursor-pointer rounded-lg text-destructive focus:text-destructive"
-              >
-                <LogOut className="h-4 w-4 mr-2" />
-                Sign Out
-              </DropdownMenuItem>
+              <DropdownMenuLabel className="font-normal"><p className="text-sm font-medium">Your account</p><p className="text-xs text-muted-foreground truncate mt-1">{user?.email}</p></DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => handleSectionChange('settings')}><User className="h-4 w-4 mr-2" />Profile</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSectionChange('settings')}><Settings className="h-4 w-4 mr-2" />Settings</DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => signOut()} className="text-destructive focus:text-destructive"><LogOut className="h-4 w-4 mr-2" />Sign Out</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
       </header>
-
-      <div className="flex flex-1 overflow-hidden">
-        {/* Desktop Sidebar */}
-        {!isMobile && (
-          <aside
-            className={cn(
-              'bg-[hsl(var(--sidebar-background))] border-r border-sidebar-border transition-all duration-300 shrink-0',
-              sidebarOpen ? 'w-64' : 'w-0 overflow-hidden'
-            )}
-          >
-            <ScrollArea className="h-full">
-              <SidebarContent />
-            </ScrollArea>
-          </aside>
-        )}
-
-        {/* Main content */}
-        <main className="flex-1 overflow-auto bg-muted/30">
-          <div className="animate-fade-up">
-            {children}
-          </div>
+      <div className="studio-body">
+        {!isMobile && <aside className={cn('studio-sidebar', !sidebarOpen && 'studio-sidebar-collapsed')}><ScrollArea className="h-full"><SidebarContent /></ScrollArea></aside>}
+        <main aria-label="Dashboard workspace" className="studio-main">
+          <div className="studio-workspace-heading"><span className="studio-eyebrow">{activeGroup?.title || 'Workspace'} / {activeItem?.label || 'Dashboard'}</span><span className="studio-workspace-note">Your website, thoughtfully managed.</span></div>
+          <div className="studio-content" key={activeSection}>{children}</div>
+          <div className="studio-bottom-note"><span>LEUL / CONTENT STUDIO</span><span>Make something worth sharing.</span></div>
         </main>
       </div>
     </div>

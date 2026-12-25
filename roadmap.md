@@ -1,4 +1,6 @@
 # Requested updates
+- [ ] Refresh the entire admin dashboard shell, navigation, tables, forms and editing dialogs.
+- [ ] Verify dashboard layouts and public-page isolation; live admin checks require an owner session.
 - [x] Increase consistent side margins throughout public pages.
 - [x] Replace the hero background with the basket and remove the portrait arch.
 - [x] Verify basket loading and page margins on desktop, tablet and mobile.

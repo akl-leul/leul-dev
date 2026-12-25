@@ -6,3 +6,5 @@
 - Public page mastheads use `NuclearPageHero` with woven decoration; the retired `NuclearCloud` export renders nothing to keep existing detail consumers compatible without mushroom imagery.
 - GitHub language stats are a remote image with an accessible error fallback and repository link; this avoids treating repository language distribution as proficiency.
 - Resolve basket asset pointers through `src/assets/basket-url.ts` on the published Lovable host because the externally hosted custom domain does not serve Lovable's relative asset proxy.
+
+- Admin studio styling is scoped to `.admin-studio` and the lifecycle-managed body class for portalled controls; the shared public layout is omitted only on `/admin` to keep editor surfaces independent of public-page gutters.

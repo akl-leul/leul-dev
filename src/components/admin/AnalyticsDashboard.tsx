@@ -224,11 +224,11 @@ export function AnalyticsDashboard({ analytics }: AnalyticsDashboardProps) {
   }
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
+    <div className="studio-analytics space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h2 className="text-3xl font-bold bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">Analytics Dashboard</h2>
-          <p className="text-muted-foreground">Comprehensive insights into your website performance</p>
+          <h2 className="text-3xl font-semibold tracking-tight">Analytics Dashboard</h2>
+          <p className="text-muted-foreground">A clear view of your work, readers and conversations.</p>
           <div className="flex items-center gap-4 mt-2">
             <Badge variant="outline" className="text-xs">
               <Activity className="w-3 h-3 mr-1" />
@@ -258,16 +258,16 @@ export function AnalyticsDashboard({ analytics }: AnalyticsDashboardProps) {
       </div>
       
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="studio-stats grid grid-cols-2 xl:grid-cols-3 gap-4">
         {stats.map((stat, index) => (
           <Card 
             key={stat.label} 
-            className="hover:shadow-lg transition-all duration-300 hover:scale-105 border-0 shadow-md bg-gradient-to-br from-background to-muted/20"
+            className="studio-stat-card"
           >
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
               <div className="flex items-center gap-2">
-                <div className={`p-2 rounded-lg ${stat.bgColor}`}>
-                  <stat.icon className={`h-5 w-5 ${stat.color}`} />
+                <div className="p-2 rounded-lg bg-primary/10">
+                  <stat.icon className="h-5 w-5 text-primary" />
                 </div>
                 <div>
                   <CardTitle className="text-sm font-medium text-muted-foreground">{stat.label}</CardTitle>
@@ -281,7 +281,7 @@ export function AnalyticsDashboard({ analytics }: AnalyticsDashboardProps) {
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
+              <div className="text-3xl font-semibold tracking-tight text-foreground">
                 {stat.value.toLocaleString()}
               </div>
               <div className="mt-3">
